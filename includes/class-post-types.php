@@ -1,171 +1,151 @@
 <?php
 /**
  * Gestion des Post Types personnalisés
- * 
+ *
  * @package SuiviInterventions
  * @since 1.0.0
  */
 
-// Empêcher l'accès direct
+// Empêcher l'accès direct.
 if (!defined('ABSPATH')) {
     exit;
 }
 
 class SUIVDEIN_Post_Types {
-    
+
+    const META_DATE        = '_suivdein_date_intervention';
+    const META_TERMINEE    = '_suivdein_terminee';
+    const META_DESCRIPTION = '_suivdein_description';
+
     /**
-     * Constructeur
+     * Constructeur.
      */
     public function __construct() {
-        // Enregistrer immédiatement le post type
-        add_action('init', array($this, 'suivdein_register_post_type'), 3);
-        add_action('add_meta_boxes', array($this, 'suivdein_add_meta_boxes'));
-        add_action('save_post', array($this, 'suivdein_save_meta_boxes'));
+        add_action('init', array(__CLASS__, 'register_post_type'));
+        add_action('add_meta_boxes_' . SUIVDEIN_POST_TYPE, array($this, 'add_meta_boxes'));
+        add_action('save_post_' . SUIVDEIN_POST_TYPE, array($this, 'save_meta_boxes'), 10, 2);
     }
-    
+
     /**
-     * Enregistrer le post type intervention
+     * Enregistrer le post type intervention.
      */
-    public function suivdein_register_post_type() {
-        // Vérifier si le post type n'existe pas déjà
-        if (post_type_exists('suivdein_post')) {
+    public static function register_post_type() {
+        if (post_type_exists(SUIVDEIN_POST_TYPE)) {
             return;
         }
-        
+
         $labels = array(
-            'name'                  => __('Interventions', 'suivi-des-interventions'),
-            'singular_name'         => __('Intervention', 'suivi-des-interventions'),
-            'menu_name'            => __('Interventions', 'suivi-des-interventions'),
-            'name_admin_bar'       => __('Intervention', 'suivi-des-interventions'),
-            'add_new'              => __('Ajouter une intervention', 'suivi-des-interventions'),
-            'add_new_item'         => __('Ajouter une nouvelle intervention', 'suivi-des-interventions'),
-            'new_item'             => __('Nouvelle intervention', 'suivi-des-interventions'),
-            'edit_item'            => __('Modifier l\'intervention', 'suivi-des-interventions'),
-            'view_item'            => __('Voir l\'intervention', 'suivi-des-interventions'),
-            'all_items'            => __('Toutes les interventions', 'suivi-des-interventions'),
-            'search_items'         => __('Rechercher des interventions', 'suivi-des-interventions'),
-            'parent_item_colon'    => __('Intervention parent :', 'suivi-des-interventions'),
-            'not_found'            => __('Aucune intervention trouvée.', 'suivi-des-interventions'),
-            'not_found_in_trash'   => __('Aucune intervention trouvée dans la corbeille.', 'suivi-des-interventions')
+            'name'               => __('Interventions', 'suivi-des-interventions'),
+            'singular_name'      => __('Intervention', 'suivi-des-interventions'),
+            'menu_name'          => __('Interventions', 'suivi-des-interventions'),
+            'name_admin_bar'     => __('Intervention', 'suivi-des-interventions'),
+            'add_new'            => __('Ajouter une intervention', 'suivi-des-interventions'),
+            'add_new_item'       => __('Ajouter une nouvelle intervention', 'suivi-des-interventions'),
+            'new_item'           => __('Nouvelle intervention', 'suivi-des-interventions'),
+            'edit_item'          => __('Modifier l\'intervention', 'suivi-des-interventions'),
+            'view_item'          => __('Voir l\'intervention', 'suivi-des-interventions'),
+            'all_items'          => __('Toutes les interventions', 'suivi-des-interventions'),
+            'search_items'       => __('Rechercher des interventions', 'suivi-des-interventions'),
+            'parent_item_colon'  => __('Intervention parent :', 'suivi-des-interventions'),
+            'not_found'          => __('Aucune intervention trouvée.', 'suivi-des-interventions'),
+            'not_found_in_trash' => __('Aucune intervention trouvée dans la corbeille.', 'suivi-des-interventions'),
         );
-        
-        $args = array(
-            'labels'             => $labels,
-            'public'             => false,
-            'publicly_queryable' => false,
-            'show_ui'            => true,
-            'show_in_menu'       => true,
-            'query_var'          => true,
-            'rewrite'            => array('slug' => 'sdi'),
-            'capability_type'    => 'post',
-            'capabilities'       => array(
-                'edit_post'          => 'read',
-                'read_post'          => 'read',
-                'delete_post'        => 'edit_posts',
-                'edit_posts'         => 'read',
-                'edit_others_posts'  => 'edit_posts',
-                'publish_posts'      => 'edit_posts',
-                'read_private_posts' => 'read',
-            ),
-            'map_meta_cap'       => true,
-            'has_archive'        => false,
-            'hierarchical'       => false,
-            'menu_position'      => 20,
-            'menu_icon'          => 'dashicons-clipboard',
-            'supports'           => array('title', 'editor'),
-            'show_in_rest'       => false
+
+        register_post_type(
+            SUIVDEIN_POST_TYPE,
+            array(
+                'labels'             => $labels,
+                'public'             => false,
+                'publicly_queryable' => false,
+                'show_ui'            => true,
+                'show_in_menu'       => true,
+                'query_var'          => false,
+                'rewrite'            => false,
+                // Seuls les utilisateurs pouvant éditer des articles gèrent les interventions.
+                'capability_type'    => 'post',
+                'map_meta_cap'       => true,
+                'has_archive'        => false,
+                'hierarchical'       => false,
+                'menu_position'      => 20,
+                'menu_icon'          => suivdein_get_menu_icon(),
+                'supports'           => array('title', 'editor'),
+                'show_in_rest'       => false,
+            )
         );
-        
-        register_post_type('suivdein_post', $args);
-        
-        // Log pour débogage
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            error_log('Post type "intervention" enregistré avec succès - capabilities: read pour tous');
-        }
     }
-    
+
     /**
-     * Ajouter les meta boxes
+     * Ajouter les meta boxes.
      */
-    public function suivdein_add_meta_boxes() {
+    public function add_meta_boxes() {
         add_meta_box(
-            'intervention_details',
+            'suivdein_intervention_details',
             __('Détails de l\'intervention', 'suivi-des-interventions'),
             array($this, 'render_meta_box'),
-            'intervention',
+            SUIVDEIN_POST_TYPE,
             'normal',
             'high'
         );
     }
-    
+
     /**
-     * Rendu de la meta box
+     * Rendu de la meta box.
+     *
+     * @param WP_Post $post Post courant.
      */
     public function render_meta_box($post) {
-        // Inclure le template
         include SUIVDEIN_PLUGIN_DIR . 'admin/partials/intervention-meta-box.php';
     }
-    
+
     /**
-     * Sauvegarder les meta boxes
+     * Sauvegarder les meta boxes.
+     *
+     * @param int     $post_id ID du post.
+     * @param WP_Post $post    Post.
      */
-    public function suivdein_save_meta_boxes($post_id) {
-        // Vérifications de sécurité
-        if (!isset($_POST['intervention_meta_nonce'])) {
+    public function save_meta_boxes($post_id, $post) {
+        if (
+            !isset($_POST['suivdein_intervention_nonce']) ||
+            !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['suivdein_intervention_nonce'])), 'suivdein_save_intervention')
+        ) {
             return;
         }
-        
-        if (!wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['intervention_meta_nonce'])), 'intervention_meta_box')) {
-            return;
-        }
-        
+
         if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
             return;
         }
-        
-        if (!current_user_can('edit_intervention', $post_id)) {
+
+        if (wp_is_post_revision($post_id) || !current_user_can('edit_post', $post_id)) {
             return;
         }
-        
-        // Sauvegarder les champs
-        $this->save_intervention_fields($post_id);
-    }
-    
-    /**
-     * Sauvegarder les champs de l'intervention
-     */
-    private function save_intervention_fields($post_id) {
-        // Date d'intervention
-        if (isset($_POST['date_intervention'])) {
-            update_post_meta(
-                $post_id, 
-                '_date_intervention', 
-                sanitize_text_field($_POST['date_intervention'])
-            );
+
+        // Date d'intervention (format Y-m-d attendu).
+        if (isset($_POST['suivdein_date_intervention'])) {
+            $date = suivdein_sanitize_date(sanitize_text_field(wp_unslash($_POST['suivdein_date_intervention'])));
+            update_post_meta($post_id, self::META_DATE, $date);
         }
-        
-        // Intervention terminée
-        $intervention_terminee = isset($_POST['intervention_terminee']) ? '1' : '0';
-        update_post_meta($post_id, '_intervention_terminee', $intervention_terminee);
-        
-        // Description supplémentaire
-        if (isset($_POST['intervention_description'])) {
-            update_post_meta(
-                $post_id, 
-                '_intervention_description', 
-                wp_kses_post($_POST['intervention_description'])
-            );
+
+        // Intervention terminée.
+        $terminee = isset($_POST['suivdein_terminee']) ? '1' : '0';
+        update_post_meta($post_id, self::META_TERMINEE, $terminee);
+
+        // Description supplémentaire.
+        if (isset($_POST['suivdein_description'])) {
+            update_post_meta($post_id, self::META_DESCRIPTION, wp_kses_post(wp_unslash($_POST['suivdein_description'])));
         }
     }
-    
+
     /**
-     * Obtenir les meta données d'une intervention
+     * Obtenir les meta données d'une intervention.
+     *
+     * @param int $post_id ID du post.
+     * @return array
      */
     public static function get_intervention_meta($post_id) {
         return array(
-            'date_intervention' => get_post_meta($post_id, '_date_intervention', true),
-            'intervention_terminee' => get_post_meta($post_id, '_intervention_terminee', true),
-            'description' => get_post_meta($post_id, '_intervention_description', true)
+            'date_intervention'     => get_post_meta($post_id, self::META_DATE, true),
+            'intervention_terminee' => get_post_meta($post_id, self::META_TERMINEE, true),
+            'description'           => get_post_meta($post_id, self::META_DESCRIPTION, true),
         );
     }
 }

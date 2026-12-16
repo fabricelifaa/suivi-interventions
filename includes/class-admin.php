@@ -1,449 +1,325 @@
 <?php
-
 /**
  * Gestion de l'interface d'administration
- * 
+ *
  * @package SuiviInterventions
  * @since 1.0.0
  */
 
-// Empêcher l'accès direct
+// Empêcher l'accès direct.
 if (!defined('ABSPATH')) {
     exit;
 }
 
-class SUIVDEIN_Admin
-{
+class SUIVDEIN_Admin {
 
     /**
-     * Constructeur
+     * Constructeur.
      */
-    public function __construct()
-    {
-        add_action('admin_init', array($this, 'init'), 3);
-        add_action('admin_enqueue_scripts', array($this, 'suivdein_enqueue_scripts'));
-        add_action('admin_notices', array($this, 'suivdein_admin_notices'));
-    }
+    public function __construct() {
+        add_action('admin_enqueue_scripts', array($this, 'enqueue_scripts'));
 
-    /**
-     * Initialisation de l'admin
-     */
-    public function init()
-    {
-        $this->setup_list_table_hooks();
-        $this->setup_filters();
-    }
+        add_filter('manage_' . SUIVDEIN_POST_TYPE . '_posts_columns', array($this, 'set_intervention_columns'));
+        add_action('manage_' . SUIVDEIN_POST_TYPE . '_posts_custom_column', array($this, 'fill_intervention_columns'), 10, 2);
+        add_filter('manage_edit-' . SUIVDEIN_POST_TYPE . '_sortable_columns', array($this, 'intervention_sortable_columns'));
 
-    /**
-     * Configuration des hooks pour les listes
-     */
-    private function setup_list_table_hooks()
-    {
-        // Colonnes personnalisées pour les interventions
-        add_filter('manage_intervention_posts_columns', array($this, 'set_intervention_columns'));
-        add_action('manage_intervention_posts_custom_column', array($this, 'fill_intervention_columns'), 10, 2);
-        add_filter('manage_edit-intervention_sortable_columns', array($this, 'intervention_sortable_columns'));
-    }
-
-    /**
-     * Configuration des filtres
-     */
-    private function setup_filters()
-    {
         add_action('restrict_manage_posts', array($this, 'add_intervention_filters'));
-        add_filter('parse_query', array($this, 'filter_interventions_by_date'));
-        add_filter('parse_query', array($this, 'filter_interventions_by_status'));
-        add_filter('parse_query', array($this, 'filter_interventions_by_projet'));
+        add_action('pre_get_posts', array($this, 'filter_interventions_query'));
     }
 
     /**
-     * Définir les colonnes des interventions
+     * Définir les colonnes des interventions.
+     *
+     * @param array $columns Colonnes.
+     * @return array
      */
-    public function set_intervention_columns($columns)
-    {
-        // Réorganiser les colonnes
+    public function set_intervention_columns($columns) {
         $new_columns = array();
-        $new_columns['cb'] = $columns['cb'];
-        $new_columns['title'] = $columns['title'];
-        $new_columns['intervention_date'] = esc_html__('Date d\'intervention', 'suivi-des-interventions');
-        $new_columns['projet'] = esc_html__('Projet', 'suivi-des-interventions');
-        $new_columns['quota_progress'] = esc_html__('Progression Quota', 'suivi-des-interventions');
-        $new_columns['status'] = esc_html__('Statut', 'suivi-des-interventions');
-        $new_columns['date'] = $columns['date'];
+        if (isset($columns['cb'])) {
+            $new_columns['cb'] = $columns['cb'];
+        }
+        $new_columns['title']                       = $columns['title'];
+        $new_columns['suivdein_date']               = __('Date d\'intervention', 'suivi-des-interventions');
+        $new_columns['taxonomy-' . SUIVDEIN_TAXONOMY] = __('Projet', 'suivi-des-interventions');
+        $new_columns['suivdein_quota']              = __('Progression Quota', 'suivi-des-interventions');
+        $new_columns['suivdein_status']             = __('Statut', 'suivi-des-interventions');
+        $new_columns['date']                        = $columns['date'];
 
         return $new_columns;
     }
 
     /**
-     * Remplir les colonnes personnalisées
+     * Remplir les colonnes personnalisées.
+     *
+     * @param string $column  Colonne.
+     * @param int    $post_id ID du post.
      */
-    public function fill_intervention_columns($column, $post_id)
-    {
+    public function fill_intervention_columns($column, $post_id) {
         switch ($column) {
-            case 'intervention_date':
-                $this->display_intervention_date($post_id);
+            case 'suivdein_date':
+                $date = get_post_meta($post_id, SUIVDEIN_Post_Types::META_DATE, true);
+                if ($date) {
+                    echo '<span class="intervention-date">' . esc_html(suivdein_format_date($date)) . '</span>';
+                } else {
+                    echo '<span class="inline-intervention-date-empty">' . esc_html__('Non définie', 'suivi-des-interventions') . '</span>';
+                }
                 break;
 
-            case 'projet':
-                $this->display_intervention_projet($post_id);
+            case 'suivdein_quota':
+                $terms = get_the_terms($post_id, SUIVDEIN_TAXONOMY);
+                if ($terms && !is_wp_error($terms)) {
+                    // Afficher seulement le premier projet.
+                    $this->render_progress_bar(SUIVDEIN_Taxonomies::get_projet_progression($terms[0]->term_id));
+                } else {
+                    echo '<span class="no-quota">' . esc_html__('Pas de quota', 'suivi-des-interventions') . '</span>';
+                }
                 break;
 
-            case 'quota_progress':
-                $this->display_quota_progress($post_id);
+            case 'suivdein_status':
+                if ('1' === get_post_meta($post_id, SUIVDEIN_Post_Types::META_TERMINEE, true)) {
+                    echo '<span class="status-completed">✓ ' . esc_html__('Terminée', 'suivi-des-interventions') . '</span>';
+                } else {
+                    echo '<span class="inline-status-pending">⏳ ' . esc_html__('En cours', 'suivi-des-interventions') . '</span>';
+                }
                 break;
-
-            case 'status':
-                $this->display_intervention_status($post_id);
-                break;
         }
     }
 
     /**
-     * Afficher la date d'intervention
+     * Rendu de la barre de progression.
+     *
+     * @param array $progression Données de progression.
      */
-    private function display_intervention_date($post_id)
-    {
-        $date = get_post_meta($post_id, '_date_intervention', true);
-        if ($date) {
-            $formatted_date = date_i18n(get_option('date_format'), strtotime($date));
-            echo '<span class="intervention-date">' . esc_html($formatted_date) . '</span>';
-        } else {
-            echo '<span class="inline-intervention-date-empty">' . esc_html__('Non définie', 'suivi-des-interventions') . '</span>';
-        }
+    private function render_progress_bar($progression) {
+        $percentage  = (float) $progression['percentage'];
+        $color_class = 'inline-' . suivdein_get_progress_color_class($percentage);
+        ?>
+        <div class="inline-quota-progress-container">
+            <div class="inline-quota-progress-bar">
+                <div class="inline-quota-progress-fill <?php echo esc_attr($color_class); ?>" style="width: <?php echo esc_attr(min(100, $percentage)); ?>%"></div>
+            </div>
+            <div class="inline-quota-text">
+                <?php
+                printf(
+                    /* translators: %1$d: remaining, %2$d: quota, %3$.1f: percentage with one decimal */
+                    esc_html__('%1$d/%2$d restant (%3$.1f%%)', 'suivi-des-interventions'),
+                    (int) $progression['remaining'],
+                    (int) $progression['quota'],
+                    (float) $percentage
+                );
+                ?>
+            </div>
+        </div>
+        <?php
     }
 
     /**
-     * Afficher le projet de l'intervention
+     * Colonnes triables.
+     *
+     * @param array $columns Colonnes.
+     * @return array
      */
-    private function display_intervention_projet($post_id)
-    {
-        $terms = get_the_terms($post_id, 'suivdein_projet');
-        if ($terms && !is_wp_error($terms)) {
-            $projet_links = array();
-            foreach ($terms as $term) {
-                $edit_link = admin_url('term.php?taxonomy=projet&tag_ID=' . $term->term_id . '&post_type=intervention');
-                $projet_links[] = '<a href="' . esc_url($edit_link) . '">' . esc_html($term->name) . '</a>';
-            }
-            echo implode(', ', $projet_links);
-        } else {
-            echo '<span class="no-projet">' . esc_html__('Aucun projet', 'suivi-des-interventions') . '</span>';
-        }
-    }
-
-    /**
-     * Afficher la progression du quota
-     */
-    private function display_quota_progress($post_id)
-    {
-        $terms = get_the_terms($post_id, 'suivdein_projet');
-        if ($terms && !is_wp_error($terms)) {
-            foreach ($terms as $term) {
-                $progression = SUIVDEIN_Taxonomies::get_projet_progression($term->term_id);
-                $this->render_progress_bar($progression);
-                break; // Afficher seulement le premier projet
-            }
-        } else {
-            echo '<span class="no-quota">' . esc_html__('Pas de quota', 'suivi-des-interventions') . '</span>';
-        }
-    }
-
-    /**
-     * Afficher le statut de l'intervention
-     */
-    private function display_intervention_status($post_id)
-    {
-        $terminee = get_post_meta($post_id, '_intervention_terminee', true);
-        if ($terminee == '1') {
-            echo '<span class="status-completed">✓ ' . esc_html__('Terminée', 'suivi-des-interventions') . '</span>';
-        } else {
-            echo '<span class="inline-status-pending">⏳ ' . esc_html__('En cours', 'suivi-des-interventions') . '</span>';
-        }
-    }
-
-    /**
-     * Rendu de la barre de progression
-     */
-    private function render_progress_bar($progression)
-    {
-        $percentage = $progression['percentage'];
-        $color_class = $this->get_progress_color_class($percentage);
-
-        echo '<div class="inline-quota-progress-container">';
-        echo '<div class="inline-quota-progress-bar">';
-        echo '<div class="inline-quota-progress-fill ' . esc_attr($color_class) . '" style="width: ' . esc_attr(min(100, $percentage)) . '%"></div>';
-        echo '</div>';
-        echo '<div class="inline-quota-text">';
-        printf(
-            /* translators: %1$d: remaining, %2$d: quota, %3$.1f: percentage with one decimal */
-            esc_html__('%1$d/%2$d restant (%3$.1f%%)', 'suivi-des-interventions'),
-            $progression['remaining'],
-            $progression['quota'],
-            $percentage
-        );
-        echo '</div>';
-        echo '</div>';
-    }
-
-    /**
-     * Obtenir la classe CSS pour la couleur de progression
-     */
-    private function get_progress_color_class($percentage)
-    {
-        if ($percentage > 80) {
-            return 'inline-quota-red';
-        } elseif ($percentage > 45) {
-            return 'inline-quota-blue';
-        }
-        return 'inline-quota-green';
-    }
-
-    /**
-     * Colonnes triables
-     */
-    public function intervention_sortable_columns($columns)
-    {
-        $columns['intervention_date'] = 'intervention_date';
-        $columns['status'] = 'status';
+    public function intervention_sortable_columns($columns) {
+        $columns['suivdein_date']   = 'suivdein_date';
+        $columns['suivdein_status'] = 'suivdein_status';
         return $columns;
     }
 
     /**
-     * Ajouter les filtres dans la liste des interventions
+     * Ajouter les filtres dans la liste des interventions.
+     *
+     * @param string $post_type Type de contenu affiché.
      */
-    public function add_intervention_filters()
-    {
-        global $typenow;
-
-        if ($typenow !== 'suivdein_post') {
+    public function add_intervention_filters($post_type) {
+        if (SUIVDEIN_POST_TYPE !== $post_type) {
             return;
         }
 
-        $this->add_date_filters();
-        $this->add_status_filter();
-        $this->add_projet_filter();
-    }
+        $filters = $this->get_request_filters();
 
-    /**
-     * Ajouter les filtres de date
-     */
-    private function add_date_filters()
-    {
-        $date_from = isset($_GET['date_from']) ? sanitize_text_field($_GET['date_from']) : '';
-        $date_to = isset($_GET['date_to']) ? sanitize_text_field($_GET['date_to']) : '';
+        echo '<input type="date" name="suivdein_date_from" value="' . esc_attr($filters['date_from']) . '" aria-label="' . esc_attr__('Date de début', 'suivi-des-interventions') . '" />';
+        echo '<input type="date" name="suivdein_date_to" value="' . esc_attr($filters['date_to']) . '" aria-label="' . esc_attr__('Date de fin', 'suivi-des-interventions') . '" />';
 
-        echo '<input type="date" name="date_from" value="' . esc_attr($date_from) . '" placeholder="' . esc_html__('Date de début', 'suivi-des-interventions') . '" />';
-        echo '<input type="date" name="date_to" value="' . esc_attr($date_to) . '" placeholder="' . esc_html__('Date de fin', 'suivi-des-interventions') . '" />';
-    }
-
-    /**
-     * Ajouter le filtre de statut
-     */
-    private function add_status_filter()
-    {
-        $current_status = isset($_GET['intervention_status']) ? sanitize_text_field($_GET['intervention_status']) : '';
-
-        echo '<select name="intervention_status">';
+        echo '<select name="suivdein_status">';
         echo '<option value="">' . esc_html__('Tous les statuts', 'suivi-des-interventions') . '</option>';
-        echo '<option value="completed"' . selected($current_status, 'completed', false) . '>' . esc_html__('Terminées', 'suivi-des-interventions') . '</option>';
-        echo '<option value="pending"' . selected($current_status, 'pending', false) . '>' . esc_html__('En cours', 'suivi-des-interventions') . '</option>';
+        echo '<option value="completed"' . selected($filters['status'], 'completed', false) . '>' . esc_html__('Terminées', 'suivi-des-interventions') . '</option>';
+        echo '<option value="pending"' . selected($filters['status'], 'pending', false) . '>' . esc_html__('En cours', 'suivi-des-interventions') . '</option>';
         echo '</select>';
-    }
 
-    /**
-     * Ajouter le filtre de projet
-     */
-    private function add_projet_filter()
-    {
-        $projets = get_terms(array(
-            'taxonomy' => 'suivdein_projet',
-            'hide_empty' => false
-        ));
-
-        if (empty($projets)) {
+        $projets = get_terms(array('taxonomy' => SUIVDEIN_TAXONOMY, 'hide_empty' => false));
+        if (empty($projets) || is_wp_error($projets)) {
             return;
         }
 
-        $current_projet = isset($_GET['projet_filter']) ? sanitize_text_field($_GET['projet_filter']) : '';
-
-        echo '<select name="projet_filter">';
+        echo '<select name="suivdein_projet_filter">';
         echo '<option value="">' . esc_html__('Tous les projets', 'suivi-des-interventions') . '</option>';
-
         foreach ($projets as $projet) {
-            echo '<option value="' . esc_attr($projet->term_id) . '"' . selected($current_projet, $projet->term_id, false) . '>';
-            echo esc_html($projet->name);
-            echo '</option>';
+            echo '<option value="' . esc_attr($projet->term_id) . '"' . selected($filters['projet'], (int) $projet->term_id, false) . '>' . esc_html($projet->name) . '</option>';
         }
-
         echo '</select>';
     }
 
     /**
-     * Filtrer par date
+     * Lire et valider les filtres de la liste.
+     *
+     * Les filtres sont de simples paramètres de lecture (GET) de la liste d'admin :
+     * ils ne modifient aucune donnée, aucun nonce n'est donc nécessaire.
+     *
+     * @return array
      */
-    public function filter_interventions_by_date($query)
-    {
-        if (!$this->is_intervention_admin_page($query)) {
-            return;
+    private function get_request_filters() {
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended
+        $date_from = isset($_GET['suivdein_date_from']) ? suivdein_sanitize_date(sanitize_text_field(wp_unslash($_GET['suivdein_date_from']))) : '';
+        $date_to   = isset($_GET['suivdein_date_to']) ? suivdein_sanitize_date(sanitize_text_field(wp_unslash($_GET['suivdein_date_to']))) : '';
+        $status    = isset($_GET['suivdein_status']) ? sanitize_key(wp_unslash($_GET['suivdein_status'])) : '';
+        $projet    = isset($_GET['suivdein_projet_filter']) ? absint(wp_unslash($_GET['suivdein_projet_filter'])) : 0;
+        // phpcs:enable
+
+        if (!in_array($status, array('completed', 'pending'), true)) {
+            $status = '';
         }
 
-        $date_from = isset($_GET['date_from']) ? sanitize_text_field($_GET['date_from']) : '';
-        $date_to = isset($_GET['date_to']) ? sanitize_text_field($_GET['date_to']) : '';
-
-        if (!$date_from && !$date_to) {
-            return;
-        }
-
-        $meta_query = $query->get('meta_query') ?: array();
-        $meta_query['relation'] = 'AND';
-
-        if ($date_from) {
-            $meta_query[] = array(
-                'key' => '_date_intervention',
-                'value' => $date_from,
-                'compare' => '>=',
-                'type' => 'DATE'
-            );
-        }
-
-        if ($date_to) {
-            $meta_query[] = array(
-                'key' => '_date_intervention',
-                'value' => $date_to,
-                'compare' => '<=',
-                'type' => 'DATE'
-            );
-        }
-
-        $query->set('meta_query', $meta_query);
+        return array(
+            'date_from' => $date_from,
+            'date_to'   => $date_to,
+            'status'    => $status,
+            'projet'    => $projet,
+        );
     }
 
     /**
-     * Filtrer par statut
+     * Appliquer filtres et tris sur la liste des interventions.
+     *
+     * @param WP_Query $query Requête.
      */
-    public function filter_interventions_by_status($query)
-    {
-        if (!$this->is_intervention_admin_page($query)) {
+    public function filter_interventions_query($query) {
+        global $pagenow;
+
+        if (!is_admin() || !$query->is_main_query() || 'edit.php' !== $pagenow || SUIVDEIN_POST_TYPE !== $query->get('post_type')) {
             return;
         }
 
-        $status = isset($_GET['intervention_status']) ? sanitize_text_field($_GET['intervention_status']) : '';
+        $filters    = $this->get_request_filters();
+        $meta_query = $query->get('meta_query');
+        $meta_query = is_array($meta_query) ? $meta_query : array();
 
-        if (!$status) {
-            return;
-        }
-
-        $meta_query = $query->get('meta_query') ?: array();
-
-        if ($status === 'completed') {
+        if ($filters['date_from']) {
             $meta_query[] = array(
-                'key' => '_intervention_terminee',
-                'value' => '1',
-                'compare' => '='
+                'key'     => SUIVDEIN_Post_Types::META_DATE,
+                'value'   => $filters['date_from'],
+                'compare' => '>=',
+                'type'    => 'DATE',
             );
-        } elseif ($status === 'pending') {
+        }
+
+        if ($filters['date_to']) {
+            $meta_query[] = array(
+                'key'     => SUIVDEIN_Post_Types::META_DATE,
+                'value'   => $filters['date_to'],
+                'compare' => '<=',
+                'type'    => 'DATE',
+            );
+        }
+
+        if ('completed' === $filters['status']) {
+            $meta_query[] = array(
+                'key'   => SUIVDEIN_Post_Types::META_TERMINEE,
+                'value' => '1',
+            );
+        } elseif ('pending' === $filters['status']) {
             $meta_query[] = array(
                 'relation' => 'OR',
                 array(
-                    'key' => '_intervention_terminee',
+                    'key'   => SUIVDEIN_Post_Types::META_TERMINEE,
                     'value' => '0',
-                    'compare' => '='
                 ),
                 array(
-                    'key' => '_intervention_terminee',
-                    'compare' => 'NOT EXISTS'
-                )
+                    'key'     => SUIVDEIN_Post_Types::META_TERMINEE,
+                    'compare' => 'NOT EXISTS',
+                ),
             );
         }
 
-        $query->set('meta_query', $meta_query);
+        if (!empty($meta_query)) {
+            $query->set('meta_query', $meta_query); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+        }
+
+        if ($filters['projet']) {
+            $tax_query   = $query->get('tax_query');
+            $tax_query   = is_array($tax_query) ? $tax_query : array();
+            $tax_query[] = array(
+                'taxonomy' => SUIVDEIN_TAXONOMY,
+                'field'    => 'term_id',
+                'terms'    => $filters['projet'],
+            );
+            $query->set('tax_query', $tax_query); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+        }
+
+        // Tri par colonnes personnalisées.
+        $orderby = $query->get('orderby');
+        if ('suivdein_date' === $orderby) {
+            $query->set('meta_key', SUIVDEIN_Post_Types::META_DATE); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+            $query->set('orderby', 'meta_value');
+        } elseif ('suivdein_status' === $orderby) {
+            $query->set('meta_key', SUIVDEIN_Post_Types::META_TERMINEE); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+            $query->set('orderby', 'meta_value');
+        }
     }
 
     /**
-     * Filtrer par projet
+     * Enqueue les scripts et styles admin.
+     *
+     * @param string $hook Suffixe de la page courante.
      */
-    public function filter_interventions_by_projet($query)
-    {
-        if (!$this->is_intervention_admin_page($query)) {
+    public function enqueue_scripts($hook) {
+        $screen = get_current_screen();
+        if (!$screen) {
             return;
         }
 
-        $projet_id = isset($_GET['projet_filter']) ? intval(sanitize_text_field($_GET['projet_filter'])) : 0;
+        $is_plugin_screen = SUIVDEIN_POST_TYPE === $screen->post_type || SUIVDEIN_TAXONOMY === $screen->taxonomy;
+        $is_user_screen   = in_array($hook, array('user-edit.php', 'profile.php'), true);
 
-        if (!$projet_id) {
+        if (!$is_plugin_screen && !$is_user_screen) {
             return;
         }
 
-        $tax_query = $query->get('tax_query') ?: array();
-        $tax_query[] = array(
-            'taxonomy' => 'suivdein_projet',
-            'field' => 'term_id',
-            'terms' => $projet_id
-        );
-
-        $query->set('tax_query', $tax_query);
-    }
-
-    /**
-     * Vérifier si on est sur la page admin des interventions
-     */
-    private function is_intervention_admin_page($query)
-    {
-        global $pagenow;
-
-        return is_admin() &&
-            $query->is_main_query() &&
-            $pagenow === 'edit.php' &&
-            isset($_GET['post_type']) &&
-            $_GET['post_type'] === 'suivdein_post';
-    }
-
-    /**
-     * Enqueue les scripts et styles admin
-     */
-    public function suivdein_enqueue_scripts($hook)
-    {
-        // Styles pour toutes les pages admin
         wp_enqueue_style(
-            'si-admin-style',
+            'suivdein-admin',
             SUIVDEIN_PLUGIN_URL . 'admin/css/admin-style.css',
             array(),
             SUIVDEIN_VERSION
         );
 
-        // Scripts spécifiques aux interventions
-        if ('edit.php' === $hook && isset($_GET['post_type']) && 'suivdein_post' === $_GET['post_type']) {
+        if ('edit-' . SUIVDEIN_POST_TYPE === $screen->id) {
             wp_enqueue_style(
-                'si-admin-lists-style',
+                'suivdein-admin-lists',
                 SUIVDEIN_PLUGIN_URL . 'admin/css/admin-lists-style.css',
-                array(),
+                array('suivdein-admin'),
                 SUIVDEIN_VERSION
             );
-            wp_enqueue_script(
-                'si-admin-script',
-                SUIVDEIN_PLUGIN_URL . 'admin/js/admin-script.js',
-                array('jquery'),
-                SUIVDEIN_VERSION,
-                true
-            );
-            // Localiser le script APRÈS l'enqueue
-            wp_localize_script('si-admin-script', 'suivdeinAdminError', array(
-                'msg' => esc_html__("La date d\'intervention est requise.", "suivi-des-interventions"),
-                'quotaMsg' => esc_html__("Cette intervention sera comptabilisée dans le quota", "suivi-des-interventions")
-            ));
         }
-    }
 
+        wp_enqueue_script(
+            'suivdein-admin',
+            SUIVDEIN_PLUGIN_URL . 'admin/js/admin-script.js',
+            array('jquery', 'wp-i18n'),
+            SUIVDEIN_VERSION,
+            true
+        );
 
-    /**
-     * Notices admin
-     */
-    public function suivdein_admin_notices()
-    {
-        // Afficher des notices si nécessaire
-        if (isset($_GET['message']) && $_GET['message'] === 'project_updated') {
-            echo '<div class="notice notice-success is-dismissible">';
-            echo '<p>' . esc_html__('Projet mis à jour avec succès.', 'suivi-des-interventions') . '</p>';
-            echo '</div>';
-        }
+        wp_set_script_translations('suivdein-admin', 'suivi-des-interventions', SUIVDEIN_PLUGIN_DIR . 'languages');
+
+        wp_localize_script(
+            'suivdein-admin',
+            'suivdeinAdminError',
+            array(
+                'msg'             => __('La date d\'intervention est requise.', 'suivi-des-interventions'),
+                'quotaMsg'        => __('Cette intervention sera comptabilisée dans le quota', 'suivi-des-interventions'),
+                'quotaPendingMsg' => __('Cette intervention ne sera pas encore comptabilisée dans le quota', 'suivi-des-interventions'),
+                'futureDateMsg'   => __('Cette intervention est planifiée pour le futur.', 'suivi-des-interventions'),
+                'noProjectConfirm' => __('Aucun projet n\'est sélectionné. Le client ne pourra voir aucune intervention. Voulez-vous continuer ?', 'suivi-des-interventions'),
+            )
+        );
     }
 }

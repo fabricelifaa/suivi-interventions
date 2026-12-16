@@ -1,32 +1,27 @@
 <?php
 /**
  * Classe principale du plugin Suivi des Interventions
- * 
+ *
  * @package SuiviInterventions
  * @since 1.0.0
  */
 
-// Empêcher l'accès direct
+// Empêcher l'accès direct.
 if (!defined('ABSPATH')) {
     exit;
 }
 
-class Suivi_Interventions {
-    
+class SUIVDEIN_Plugin {
+
     /**
-     * Version du plugin
-     * @var string
-     */
-    public $version = '1.0.0';
-    
-    /**
-     * Instance unique de la classe
-     * @var Suivi_Interventions
+     * Instance unique de la classe.
+     *
+     * @var SUIVDEIN_Plugin|null
      */
     private static $instance = null;
-    
+
     /**
-     * Instances des classes du plugin
+     * Instances des classes du plugin.
      */
     public $post_types;
     public $taxonomies;
@@ -35,17 +30,11 @@ class Suivi_Interventions {
     public $client_restrictions;
     public $client_management;
     public $client_dashboard;
-    
+
     /**
-     * Constructeur
-     */
-    public function __construct() {
-        $this->load_dependencies();
-        $this->init_hooks();
-    }
-    
-    /**
-     * Instance unique (Singleton)
+     * Instance unique (Singleton).
+     *
+     * @return SUIVDEIN_Plugin
      */
     public static function get_instance() {
         if (null === self::$instance) {
@@ -53,173 +42,141 @@ class Suivi_Interventions {
         }
         return self::$instance;
     }
-    
+
     /**
-     * Charger les dépendances
+     * Constructeur.
      */
-    private function load_dependencies() {
-        // Classes principales
-        require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-post-types.php';
-        require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-taxonomies.php';
-        require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-user-roles.php';
-        require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-admin.php';
-        require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-client-restrictions.php';
-        require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-client-management.php';
-        require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-client-dashboard.php';
-    }
-    
-    /**
-     * Initialiser les hooks WordPress
-     */
-    private function init_hooks() {
-        add_action('init', array($this, 'init'), 3);        
-        // Fallback de sécurité au cas où les classes ne s'enregistrent pas
-        add_action('init', array($this, 'fallback_register_post_types'), 3);
-    }
-    
-    /**
-     * Fallback pour enregistrer les post types si nécessaire
-     */
-    public function fallback_register_post_types() {
-        // Si le post type n'existe toujours pas, l'enregistrer directement
-        if (!post_type_exists('suivdein_post')) {
-            register_post_type('suivdein_post', array(
-                'labels' => array(
-                    'name' => 'Interventions',
-                    'singular_name' => 'Intervention',
-                    'menu_name' => 'Interventions',
-                    'add_new' => 'Ajouter une intervention',
-                    'add_new_item' => 'Ajouter une nouvelle intervention',
-                    'edit_item' => 'Modifier l\'intervention',
-                    'new_item' => 'Nouvelle intervention',
-                    'view_item' => 'Voir l\'intervention',
-                    'search_items' => 'Rechercher des interventions',
-                    'not_found' => 'Aucune intervention trouvée',
-                    'not_found_in_trash' => 'Aucune intervention dans la corbeille'
-                ),
-                'public' => false,
-                'show_ui' => true,
-                'show_in_menu' => true,
-                'menu_icon' => 'dashicons-clipboard',
-                'supports' => array('title', 'editor'),
-                'capability_type' => 'post',
-                'hierarchical' => false,
-                'menu_position' => 20
-            ));
-        }
-        
-        // Si la taxonomie n'existe toujours pas, l'enregistrer directement
-        if (!taxonomy_exists('suivdein_projet')) {
-            register_taxonomy('suivdein_projet', array('suivdein_post'), array(
-                'labels' => array(
-                    'name' => 'Projets',
-                    'singular_name' => 'Projet',
-                    'menu_name' => 'Projets'
-                ),
-                'show_ui' => true,
-                'show_admin_column' => true,
-                'hierarchical' => false
-            ));
-        }
-    }
-    
-    /**
-     * Initialiser le plugin
-     */
-    public function init() {
-        // Instancier les classes - elles s'enregistreront automatiquement
-        $this->post_types = new SUIVDEIN_Post_Types();
-        $this->taxonomies = new SUIVDEIN_Taxonomies();
-        $this->user_roles = new SUIVDEIN_User_Roles();
-        
+    private function __construct() {
+        $this->post_types          = new SUIVDEIN_Post_Types();
+        $this->taxonomies          = new SUIVDEIN_Taxonomies();
+        $this->user_roles          = new SUIVDEIN_User_Roles();
+        $this->client_restrictions = new SUIVDEIN_Client_Restrictions();
+
         if (is_admin()) {
-            $this->admin = new SUIVDEIN_Admin();
+            $this->admin             = new SUIVDEIN_Admin();
             $this->client_management = new SUIVDEIN_Client_Management();
-            // Dashboard client uniquement pour les clients
-            if (current_user_can('bsdclient') && !current_user_can('administrator')) {
-                $this->client_dashboard = new SUIVDEIN_Client_Dashboard();
+            $this->client_dashboard  = new SUIVDEIN_Client_Dashboard();
+        }
+
+        add_action('admin_init', array(__CLASS__, 'maybe_upgrade'));
+    }
+
+    /**
+     * Activation du plugin.
+     */
+    public static function activate() {
+        SUIVDEIN_Post_Types::register_post_type();
+        SUIVDEIN_Taxonomies::register_taxonomy();
+        SUIVDEIN_User_Roles::add_client_role();
+
+        self::maybe_upgrade();
+
+        flush_rewrite_rules();
+    }
+
+    /**
+     * Désactivation du plugin.
+     */
+    public static function deactivate() {
+        flush_rewrite_rules();
+    }
+
+    /**
+     * Migrer les données des anciennes versions (clés non préfixées).
+     */
+    public static function maybe_upgrade() {
+        $installed = get_option('suivdein_db_version', '');
+
+        if (version_compare((string) $installed, '1.3.0', '<')) {
+            self::migrate_to_130();
+        }
+
+        if ($installed !== SUIVDEIN_VERSION) {
+            update_option('suivdein_db_version', SUIVDEIN_VERSION, false);
+        }
+    }
+
+    /**
+     * Migration 1.3.0 : préfixage des métadonnées et du rôle client.
+     */
+    private static function migrate_to_130() {
+        global $wpdb;
+
+        // Métadonnées des interventions.
+        $post_meta_map = array(
+            '_date_intervention'        => '_suivdein_date_intervention',
+            '_intervention_terminee'    => '_suivdein_terminee',
+            '_intervention_description' => '_suivdein_description',
+        );
+        foreach ($post_meta_map as $old_key => $new_key) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time migration.
+            $wpdb->query(
+                $wpdb->prepare(
+                    "UPDATE {$wpdb->postmeta} pm
+                     INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+                     SET pm.meta_key = %s
+                     WHERE pm.meta_key = %s AND p.post_type = %s",
+                    $new_key,
+                    $old_key,
+                    SUIVDEIN_POST_TYPE
+                )
+            );
+        }
+
+        // Métadonnées des projets.
+        $term_meta_map = array(
+            'quota'           => 'suivdein_quota',
+            'date_expiration' => 'suivdein_date_expiration',
+            'client_info'     => 'suivdein_client_info',
+            'projet_url'      => 'suivdein_projet_url',
+        );
+        foreach ($term_meta_map as $old_key => $new_key) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- One-time migration.
+            $wpdb->query(
+                $wpdb->prepare(
+                    "UPDATE {$wpdb->termmeta} tm
+                     INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = tm.term_id
+                     SET tm.meta_key = %s
+                     WHERE tm.meta_key = %s AND tt.taxonomy = %s",
+                    $new_key,
+                    $old_key,
+                    SUIVDEIN_TAXONOMY
+                )
+            );
+        }
+
+        // Rôle client : ancien rôle "bsdclient" vers le rôle préfixé.
+        SUIVDEIN_User_Roles::add_client_role();
+        $legacy_clients = get_users(array('role' => 'bsdclient', 'fields' => 'ID'));
+        $user_meta_map  = array(
+            'client_projets'       => SUIVDEIN_User_Roles::META_PROJETS,
+            'client_company'       => SUIVDEIN_User_Roles::META_COMPANY,
+            'client_contact_phone' => SUIVDEIN_User_Roles::META_PHONE,
+        );
+        foreach ($legacy_clients as $user_id) {
+            $user = get_user_by('id', $user_id);
+            if (!$user) {
+                continue;
+            }
+            $user->remove_role('bsdclient');
+            $user->add_role(SUIVDEIN_CLIENT_ROLE);
+
+            foreach ($user_meta_map as $old_key => $new_key) {
+                $value = get_user_meta($user_id, $old_key, true);
+                if ('' !== $value && '' === get_user_meta($user_id, $new_key, true)) {
+                    update_user_meta($user_id, $new_key, $value);
+                }
+                delete_user_meta($user_id, $old_key);
             }
         }
-        
-        // Restrictions clients
-        if (current_user_can('bsdclient') && !current_user_can('administrator')) {
-            $this->client_restrictions = new SUIVDEIN_Client_Restrictions();
-        }
-    }
-    
-    /**
-     * Charger le domaine de traduction
-     */
-    // public function load_textdomain() {
-    //     load_plugin_textdomain(
-    //         'suivi-des-interventions',
-    //         false,
-    //         dirname(SUIVI_INTERVENTIONS_PLUGIN_BASENAME) . '/languages/'
-    //     );
-    // }
-    
-    /**
-     * Exécuter le plugin
-     */
-    public function run() {
-        // Le plugin est maintenant initialisé
-    }
-    
-    /**
-     * Activation du plugin
-     */
-    public function activate() {
-        // Créer les post types et taxonomies
-        $this->post_types = new SUIVDEIN_Post_Types();
-        $this->taxonomies = new SUIVDEIN_Taxonomies();
-        $this->user_roles = new SUIVDEIN_User_Roles();
-        
-        $this->post_types->suivdein_register_post_type();
-        $this->taxonomies->suivdein_register_taxonomy();
-        $this->user_roles->add_client_role();
-        
-        // Flush rewrite rules
-        flush_rewrite_rules();
-        
-        // Créer les capacités
-        $this->add_capabilities();
-    }
-    
-    /**
-     * Désactivation du plugin
-     */
-    public function deactivate() {
-        // Flush rewrite rules
-        flush_rewrite_rules();
-    }
-    
-    /**
-     * Ajouter les capacités nécessaires
-     */
-    private function add_capabilities() {
-        // Ajouter les capacités au rôle administrateur
+        remove_role('bsdclient');
+
+        // Nettoyer les anciennes capacités inutilisées.
         $admin_role = get_role('administrator');
         if ($admin_role) {
-            $admin_role->add_cap('edit_intervention');
-            $admin_role->add_cap('read_intervention');
-            $admin_role->add_cap('delete_intervention');
-            $admin_role->add_cap('edit_interventions');
-            $admin_role->add_cap('edit_others_interventions');
-            $admin_role->add_cap('publish_interventions');
-            $admin_role->add_cap('read_private_interventions');
-            $admin_role->add_cap('delete_interventions');
-            $admin_role->add_cap('delete_private_interventions');
-            $admin_role->add_cap('delete_published_interventions');
-            $admin_role->add_cap('delete_others_interventions');
-            $admin_role->add_cap('edit_private_interventions');
-            $admin_role->add_cap('edit_published_interventions');
+            foreach (suivdein_legacy_capabilities() as $cap) {
+                $admin_role->remove_cap($cap);
+            }
         }
-    }
-    
-    /**
-     * Obtenir la version du plugin
-     */
-    public function get_version() {
-        return $this->version;
     }
 }

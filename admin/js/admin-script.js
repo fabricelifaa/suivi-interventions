@@ -8,6 +8,8 @@
 (function ($) {
   "use strict";
 
+  const { __, _n, sprintf } = wp.i18n;
+
   // Objet principal du plugin
   const SuiviInterventions = {
     /**
@@ -39,7 +41,7 @@
       setInterval(this.updateProgressBars, 30000); // Toutes les 30 secondes
 
       // Gestion des filtres de date
-      $('input[name="date_from"], input[name="date_to"]').on(
+      $('input[name="suivdein_date_from"], input[name="suivdein_date_to"]').on(
         "change",
         this.validateDateRange
       );
@@ -86,15 +88,15 @@
       const savedFilters = this.getSavedFilters();
 
       if (savedFilters) {
-        $('select[name="intervention_status"]').val(savedFilters.status);
-        $('select[name="projet_filter"]').val(savedFilters.projet);
-        $('input[name="date_from"]').val(savedFilters.dateFrom);
-        $('input[name="date_to"]').val(savedFilters.dateTo);
+        $('select[name="suivdein_status"]').val(savedFilters.status);
+        $('select[name="suivdein_projet_filter"]').val(savedFilters.projet);
+        $('input[name="suivdein_date_from"]').val(savedFilters.dateFrom);
+        $('input[name="suivdein_date_to"]').val(savedFilters.dateTo);
       }
 
       // Sauvegarder les filtres lors des changements
       $(
-        'select[name="intervention_status"], select[name="projet_filter"], input[name="date_from"], input[name="date_to"]'
+        'select[name="suivdein_status"], select[name="suivdein_projet_filter"], input[name="suivdein_date_from"], input[name="suivdein_date_to"]'
       ).on("change", function () {
         SuiviInterventions.saveFilters();
       });
@@ -108,7 +110,7 @@
      */
     initValidation: function () {
       // Validation des dates d'intervention
-      $('input[name="date_intervention"]').on("change", function () {
+      $('input[name="suivdein_date_intervention"]').on("change", function () {
         const selectedDate = new Date($(this).val());
         const today = new Date();
         const $warning = $("#date-warning");
@@ -118,13 +120,13 @@
 
         if (selectedDate > today) {
           $(this).after(
-            '<p id="date-warning" style="color: #856404; font-size: 12px; margin-top: 5px;">⚠ Cette intervention est planifiée pour le futur.</p>'
+            $('<p id="date-warning" style="color: #856404; font-size: 12px; margin-top: 5px;"></p>').text('⚠ ' + suivdeinAdminError.futureDateMsg)
           );
         }
       });
 
       // Validation des quotas
-      $('input[name="quota"]').on("input", function () {
+      $('input[name="suivdein_quota"]').on("input", function () {
         const value = parseInt($(this).val());
         const $feedback = $("#quota-feedback");
 
@@ -134,7 +136,7 @@
           $(this).val(0);
         } else if (value > 1000) {
           $(this).after(
-            '<p id="quota-feedback" style="color: #d63384; font-size: 12px; margin-top: 5px;">⚠ Ce quota semble très élevé. Êtes-vous sûr ?</p>'
+            $('<p id="quota-feedback" style="color: #d63384; font-size: 12px; margin-top: 5px;"></p>').text('⚠ ' + __('Ce quota semble très élevé. Êtes-vous sûr ?', 'suivi-des-interventions'))
           );
         }
       });
@@ -176,7 +178,7 @@
         const quotaText = $container.find(".quota-text").text();
         const detailsHtml =
           '<div class="quota-details" style="margin-top: 8px; padding: 8px; background: #f8f9fa; border-radius: 4px; font-size: 11px; border-left: 3px solid #0073aa;">' +
-          "<strong>Détails :</strong><br>" +
+          "<strong>" + __("Détails :", 'suivi-des-interventions') + "</strong><br>" +
           quotaText
             .replace(/\(|\)/g, "")
             .replace("restant", "<br>• Restant :")
@@ -215,15 +217,15 @@
      * Valider la plage de dates
      */
     validateDateRange: function () {
-      const dateFrom = $('input[name="date_from"]').val();
-      const dateTo = $('input[name="date_to"]').val();
+      const dateFrom = $('input[name="suivdein_date_from"]').val();
+      const dateTo = $('input[name="suivdein_date_to"]').val();
       const $error = $("#date-range-error");
 
       $error.remove();
 
       if (dateFrom && dateTo && new Date(dateFrom) > new Date(dateTo)) {
-        $('input[name="date_to"]').after(
-          '<p id="date-range-error" style="color: #d63384; font-size: 12px; margin-top: 5px;">⚠ La date de fin doit être postérieure à la date de début.</p>'
+        $('input[name="suivdein_date_to"]').after(
+          $('<p id="date-range-error" style="color: #d63384; font-size: 12px; margin-top: 5px;"></p>').text('⚠ ' + __('La date de fin doit être postérieure à la date de début.', 'suivi-des-interventions'))
         );
       }
     },
@@ -254,9 +256,12 @@
       const visibleRows = $("#the-list tr:visible").length;
       $("#search-results-count").remove();
       $(".tablenav-pages").after(
-        '<span id="search-results-count" style="margin-left: 10px; color: #666;">(' +
-          visibleRows +
-          " résultat(s) trouvé(s))</span>"
+        $('<span id="search-results-count" style="margin-left: 10px; color: #666;"></span>').text(
+          "(" +
+            /* translators: %d: number of results */
+            sprintf(_n("%d résultat trouvé", "%d résultats trouvés", visibleRows, 'suivi-des-interventions'), visibleRows) +
+            ")"
+        )
       );
     },
 
@@ -280,7 +285,7 @@
       if (!isValid) {
         e.preventDefault();
         SuiviInterventions.showNotification(
-          "Veuillez remplir tous les champs requis.",
+          __("Veuillez remplir tous les champs requis.", 'suivi-des-interventions'),
           "error"
         );
         return false;
@@ -300,14 +305,15 @@
       if ($(".reset-filters-btn").length) return;
 
       const resetButton =
-        '<button type="button" class="button reset-filters-btn" style="margin-left: 5px;">Réinitialiser</button>';
-      $(".actions").append(resetButton);
+        $('<button type="button" class="button reset-filters-btn" style="margin-left: 5px;"></button>').text(__("Réinitialiser", 'suivi-des-interventions'));
+      // Uniquement dans la zone des filtres (pas à côté des actions groupées).
+      $(".tablenav.top .actions").not(".bulkactions").first().append(resetButton);
 
       $(".reset-filters-btn").on("click", function () {
-        $('select[name="intervention_status"]').val("");
-        $('select[name="projet_filter"]').val("");
-        $('input[name="date_from"]').val("");
-        $('input[name="date_to"]').val("");
+        $('select[name="suivdein_status"]').val("");
+        $('select[name="suivdein_projet_filter"]').val("");
+        $('input[name="suivdein_date_from"]').val("");
+        $('input[name="suivdein_date_to"]').val("");
         $("#search-results-count").remove();
         $("#the-list tr").show();
 
@@ -341,7 +347,7 @@
      * Afficher un tooltip
      */
     showTooltip: function ($element, text) {
-      const $tooltip = $('<div class="si-tooltip">' + text + "</div>");
+      const $tooltip = $('<div class="si-tooltip"></div>').text(text);
       $("body").append($tooltip);
 
       const offset = $element.offset();
@@ -380,10 +386,10 @@
     saveFilters: function () {
       // Stocker en mémoire pour la session en cours
       this.currentFilters = {
-        status: $('select[name="intervention_status"]').val(),
-        projet: $('select[name="projet_filter"]').val(),
-        dateFrom: $('input[name="date_from"]').val(),
-        dateTo: $('input[name="date_to"]').val(),
+        status: $('select[name="suivdein_status"]').val(),
+        projet: $('select[name="suivdein_projet_filter"]').val(),
+        dateFrom: $('input[name="suivdein_date_from"]').val(),
+        dateTo: $('input[name="suivdein_date_to"]').val(),
       };
     },
 
@@ -464,7 +470,7 @@
           );
         } else {
           $status.html(
-            `<strong style="color: orange;">⏳ ${suivdeinAdminError.quotaMsg}</strong>`
+            `<strong style="color: orange;">⏳ ${suivdeinAdminError.quotaPendingMsg}</strong>`
           );
         }
       })
@@ -504,21 +510,43 @@
         var diffTime = Math.abs(selectedDate - today);
         var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
         $preview.html(
-          '<strong style="color: green;">✓ Expire dans ' +
-            diffDays +
-            " jour(s)</strong>"
+          $('<strong style="color: green;"></strong>').text(
+            "✓ " +
+              /* translators: %d: number of days */
+              sprintf(_n("Expire dans %d jour", "Expire dans %d jours", diffDays, 'suivi-des-interventions'), diffDays)
+          )
         );
       } else if (selectedDate && selectedDate <= today) {
         $preview.html(
-          '<strong style="color: red;">⚠ Cette date est déjà passée</strong>'
+          $('<strong style="color: red;"></strong>').text('⚠ ' + __("Cette date est déjà passée", 'suivi-des-interventions'))
         );
       } else {
         $preview.html("");
       }
     });
 
-    // fichier restriction roles php
-    
+    // Page profil utilisateur : projets autorisés du client.
+    if (!$(".client-projets-list").length) {
+      return;
+    }
+
+    $("#select-all-projets").on("click", function () {
+      $(".projet-checkbox").prop("checked", true).trigger("change");
+    });
+
+    $("#deselect-all-projets").on("click", function () {
+      $(".projet-checkbox").prop("checked", false).trigger("change");
+    });
+
+    $("#your-profile").on("submit", function (e) {
+      if (
+        $(".projet-checkbox:checked").length === 0 &&
+        !window.confirm(suivdeinAdminError.noProjectConfirm)
+      ) {
+        e.preventDefault();
+      }
+    });
+
     $(".projet-checkbox").on("change", function () {
       updateClientProjectPreview();
     });
@@ -541,17 +569,23 @@
       }
 
       if (selectedProjects.length > 0) {
-        $preview.html(
-          "<h4>Projets sélectionnés (" +
-            selectedProjects.length +
-            "):</h4><ul><li>" +
-            selectedProjects.join("</li><li>") +
-            "</li></ul>"
-        );
+        var $list = $("<ul></ul>");
+        $.each(selectedProjects, function (i, name) {
+          $("<li></li>").text(name).appendTo($list);
+        });
+        $preview
+          .empty()
+          .append(
+            $("<h4></h4>").text(
+              /* translators: %d: number of selected projects */
+              sprintf(__("Projets sélectionnés (%d) :", 'suivi-des-interventions'), selectedProjects.length)
+            )
+          )
+          .append($list);
         $preview.addClass("has-projects");
       } else {
         $preview.html(
-          '<h4 style="color: #d63384;">⚠ Aucun projet sélectionné - Ce client ne pourra voir aucune intervention</h4>'
+          $('<h4 style="color: #d63384;"></h4>').text('⚠ ' + __("Aucun projet sélectionné - Ce client ne pourra voir aucune intervention", 'suivi-des-interventions'))
         );
         $preview.removeClass("has-projects");
       }

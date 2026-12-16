@@ -8,6 +8,8 @@
 (function ($) {
   "use strict";
 
+  const { __, _n, sprintf } = wp.i18n;
+
   const ClientDashboard = {
     /**
      * Initialisation
@@ -123,7 +125,7 @@
 
         if (dateFrom && dateTo && dateFrom > dateTo) {
           alert(
-            "La date de début doit être antérieure ou égale à la date de fin."
+            __("La date de début doit être antérieure ou égale à la date de fin.", 'suivi-des-interventions')
           );
           $(this).val("");
         }
@@ -135,7 +137,7 @@
 
         if (dateFrom && dateTo && dateFrom > dateTo) {
           alert(
-            "La date de fin doit être postérieure ou égale à la date de début."
+            __("La date de fin doit être postérieure ou égale à la date de début.", 'suivi-des-interventions')
           );
           $(this).val("");
         }
@@ -303,64 +305,6 @@
       ClientDashboard.animateProgressBars();
     }, 500);
 
-    // js venant du fichier php
-    // Boutons de sélection/désélection
-    $("#select-all-projets").click(function () {
-      $(".projet-checkbox").prop("checked", true);
-      updateSelectionCount();
-    });
-
-    $("#deselect-all-projets").click(function () {
-      $(".projet-checkbox").prop("checked", false);
-      updateSelectionCount();
-    });
-
-    // Mise à jour du compteur de sélection
-    $(".projet-checkbox").change(function () {
-      updateSelectionCount();
-    });
-
-    function updateSelectionCount() {
-      var checkedCount = $(".projet-checkbox:checked").length;
-      var totalCount = $(".projet-checkbox").length;
-
-      var $counter = $("#selection-counter");
-      if (!$counter.length) {
-        $(".client-projets-actions").append('<p id="selection-counter"></p>');
-        $counter = $("#selection-counter");
-      }
-
-      if (checkedCount === 0) {
-        $counter.html(
-          '<em style="color: #d63384;">Aucun projet sélectionné - le client ne pourra voir aucune intervention.</em>'
-        );
-      } else {
-        $counter.html(
-          "<strong>" +
-            checkedCount +
-            "</strong> projet(s) sélectionné(s) sur <strong>" +
-            totalCount +
-            "</strong>"
-        );
-      }
-    }
-
-    // Initialiser le compteur
-    updateSelectionCount();
-
-    // Validation côté client
-    $("form").submit(function (e) {
-      var checkedCount = $(".projet-checkbox:checked").length;
-      if (checkedCount === 0) {
-        var confirm = window.confirm(
-          '<?php esc_attr_e("Aucun projet n\'est sélectionné. Le client ne pourra voir aucune intervention. Voulez-vous continuer ?", "suivi-des-interventions"); ?>'
-        );
-        if (!confirm) {
-          e.preventDefault();
-          return false;
-        }
-      }
-    });
   });
 
   // Exposer globalement

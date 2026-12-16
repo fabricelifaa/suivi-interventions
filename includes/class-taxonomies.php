@@ -1,40 +1,42 @@
 <?php
 /**
  * Gestion des Taxonomies personnalisées
- * 
+ *
  * @package SuiviInterventions
  * @since 1.0.0
  */
 
-// Empêcher l'accès direct
+// Empêcher l'accès direct.
 if (!defined('ABSPATH')) {
     exit;
 }
 
 class SUIVDEIN_Taxonomies {
-    
+
+    const META_QUOTA       = 'suivdein_quota';
+    const META_EXPIRATION  = 'suivdein_date_expiration';
+    const META_CLIENT_INFO = 'suivdein_client_info';
+    const META_URL         = 'suivdein_projet_url';
+
     /**
-     * Constructeur
+     * Constructeur.
      */
     public function __construct() {
-        // Enregistrer immédiatement la taxonomie
-        add_action('init', array($this, 'suivdein_register_taxonomy'), 3);
-        add_action('projet_add_form_fields', array($this, 'suivdein_add_projet_fields'));
-        add_action('projet_edit_form_fields', array($this, 'suivdein_edit_projet_fields'));
-        add_action('edited_projet', array($this, 'suivdein_save_projet_fields'));
-        add_action('create_projet', array($this, 'suivdein_save_projet_fields'));
-        add_action('admin_enqueue_scripts', array($this, 'suivdein_enqueue_taxonomy_scripts'));
+        add_action('init', array(__CLASS__, 'register_taxonomy'));
+        add_action(SUIVDEIN_TAXONOMY . '_add_form_fields', array($this, 'add_projet_fields'));
+        add_action(SUIVDEIN_TAXONOMY . '_edit_form_fields', array($this, 'edit_projet_fields'));
+        add_action('created_' . SUIVDEIN_TAXONOMY, array($this, 'save_projet_fields'));
+        add_action('edited_' . SUIVDEIN_TAXONOMY, array($this, 'save_projet_fields'));
     }
-    
+
     /**
-     * Enregistrer la taxonomie projet
+     * Enregistrer la taxonomie projet.
      */
-    public function suivdein_register_taxonomy() {
-        // Vérifier si la taxonomie n'existe pas déjà
-        if (taxonomy_exists('suivdein_projet')) {
+    public static function register_taxonomy() {
+        if (taxonomy_exists(SUIVDEIN_TAXONOMY)) {
             return;
         }
-        
+
         $labels = array(
             'name'              => __('Projets', 'suivi-des-interventions'),
             'singular_name'     => __('Projet', 'suivi-des-interventions'),
@@ -46,154 +48,152 @@ class SUIVDEIN_Taxonomies {
             'update_item'       => __('Mettre à jour le projet', 'suivi-des-interventions'),
             'add_new_item'      => __('Ajouter un nouveau projet', 'suivi-des-interventions'),
             'new_item_name'     => __('Nouveau nom de projet', 'suivi-des-interventions'),
-            'menu_name'         => __('Projets', 'suivi-des-interventions')
+            'menu_name'         => __('Projets', 'suivi-des-interventions'),
         );
-        
-        $args = array(
-            'hierarchical'      => false,
-            'labels'            => $labels,
-            'show_ui'           => true,
-            'show_admin_column' => true,
-            'query_var'         => true,
-            'rewrite'           => array('slug' => 'suivdein_projet'),
-            'show_in_rest'      => false,
-            'capabilities'      => array(
-                'manage_terms' => 'manage_options', // Simplifié
-                'edit_terms'   => 'manage_options',
-                'delete_terms' => 'manage_options',
-                'assign_terms' => 'edit_posts'
+
+        register_taxonomy(
+            SUIVDEIN_TAXONOMY,
+            array(SUIVDEIN_POST_TYPE),
+            array(
+                'hierarchical'      => false,
+                'labels'            => $labels,
+                'public'            => false,
+                'show_ui'           => true,
+                'show_admin_column' => true,
+                'query_var'         => false,
+                'rewrite'           => false,
+                'show_in_rest'      => false,
+                'capabilities'      => array(
+                    'manage_terms' => 'manage_options',
+                    'edit_terms'   => 'manage_options',
+                    'delete_terms' => 'manage_options',
+                    'assign_terms' => 'edit_posts',
+                ),
             )
         );
-        
-        register_taxonomy('suivdein_projet', array('suivdein_post'), $args);
-        
-        // Log pour débogage
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            error_log('Taxonomie "Projet" enregistrée avec succès');
-        }
     }
-    
+
     /**
-     * Ajouter les champs personnalisés lors de l'ajout d'un projet
+     * Champs personnalisés lors de l'ajout d'un projet.
+     *
+     * @param string $taxonomy Taxonomie.
      */
-    public function suivdein_add_projet_fields($taxonomy) {
+    public function add_projet_fields($taxonomy) {
+        $term = null;
         include SUIVDEIN_PLUGIN_DIR . 'admin/partials/projet-fields.php';
     }
-    
+
     /**
-     * Ajouter les champs personnalisés lors de l'édition d'un projet
+     * Champs personnalisés lors de l'édition d'un projet.
+     *
+     * @param WP_Term $term Terme.
      */
-    public function suivdein_edit_projet_fields($term) {
-        $quota = get_term_meta($term->term_id, 'quota', true);
-        $date_expiration = get_term_meta($term->term_id, 'date_expiration', true);
-        $client = get_term_meta($term->term_id, 'client_info', true);
-        
+    public function edit_projet_fields($term) {
         include SUIVDEIN_PLUGIN_DIR . 'admin/partials/projet-fields.php';
     }
-    
+
     /**
-     * Sauvegarder les champs personnalisés du projet
+     * Sauvegarder les champs personnalisés du projet.
+     *
+     * @param int $term_id ID du terme.
      */
-    public function suivdein_save_projet_fields($term_id) {
-        // Quota
-        if (isset($_POST['quota'])) {
-            update_term_meta($term_id, 'quota', absint(sanitize_text_field($_POST['quota'])));
+    public function save_projet_fields($term_id) {
+        if (
+            !isset($_POST['suivdein_projet_nonce']) ||
+            !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['suivdein_projet_nonce'])), 'suivdein_save_projet')
+        ) {
+            return;
         }
-        
-        // Date d'expiration
-        if (isset($_POST['date_expiration'])) {
-            update_term_meta(
-                $term_id, 
-                'date_expiration', 
-                sanitize_text_field($_POST['date_expiration'])
-            );
+
+        if (!current_user_can('manage_options')) {
+            return;
         }
-        
-        // Informations client
-        if (isset($_POST['client_info'])) {
-            update_term_meta(
-                $term_id, 
-                'client_info', 
-                sanitize_textarea_field($_POST['client_info'])
-            );
+
+        if (isset($_POST['suivdein_quota'])) {
+            update_term_meta($term_id, self::META_QUOTA, absint(wp_unslash($_POST['suivdein_quota'])));
         }
-        
-        // URL du projet
-        if (isset($_POST['projet_url'])) {
-            update_term_meta(
-                $term_id, 
-                'projet_url', 
-                esc_url_raw($_POST['projet_url'])
-            );
+
+        if (isset($_POST['suivdein_date_expiration'])) {
+            $date = suivdein_sanitize_date(sanitize_text_field(wp_unslash($_POST['suivdein_date_expiration'])));
+            update_term_meta($term_id, self::META_EXPIRATION, $date);
+        }
+
+        if (isset($_POST['suivdein_client_info'])) {
+            update_term_meta($term_id, self::META_CLIENT_INFO, sanitize_textarea_field(wp_unslash($_POST['suivdein_client_info'])));
+        }
+
+        if (isset($_POST['suivdein_projet_url'])) {
+            update_term_meta($term_id, self::META_URL, esc_url_raw(wp_unslash($_POST['suivdein_projet_url'])));
         }
     }
-    
+
     /**
-     * Enqueue les scripts pour la taxonomie
-     */
-    public function suivdein_enqueue_taxonomy_scripts($hook) {
-        if ('edit-tags.php' === $hook && isset($_GET['taxonomy']) && 'suivdein_projet' === $_GET['taxonomy']) {
-            wp_enqueue_script('jquery');
-        }
-    }
-    
-    /**
-     * Obtenir les meta données d'un projet
+     * Obtenir les meta données d'un projet.
+     *
+     * @param int $term_id ID du terme.
+     * @return array
      */
     public static function get_projet_meta($term_id) {
         return array(
-            'quota' => get_term_meta($term_id, 'quota', true),
-            'date_expiration' => get_term_meta($term_id, 'date_expiration', true),
-            'client_info' => get_term_meta($term_id, 'client_info', true),
-            'projet_url' => get_term_meta($term_id, 'projet_url', true)
+            'quota'           => get_term_meta($term_id, self::META_QUOTA, true),
+            'date_expiration' => get_term_meta($term_id, self::META_EXPIRATION, true),
+            'client_info'     => get_term_meta($term_id, self::META_CLIENT_INFO, true),
+            'projet_url'      => get_term_meta($term_id, self::META_URL, true),
         );
     }
-    
+
     /**
-     * Calculer la progression d'un projet
+     * Calculer la progression d'un projet.
+     *
+     * @param int $term_id ID du terme.
+     * @return array
      */
     public static function get_projet_progression($term_id) {
-        $quota = get_term_meta($term_id, 'quota', true);
-        if (!$quota) {
+        $quota = (int) get_term_meta($term_id, self::META_QUOTA, true);
+        if ($quota <= 0) {
             return array(
-                'quota' => 0,
-                'used' => 0,
-                'remaining' => 0,
-                'percentage' => 0
+                'quota'      => 0,
+                'used'       => 0,
+                'remaining'  => 0,
+                'percentage' => 0,
             );
         }
-        
-        // Compter les interventions terminées pour ce projet
-        $args = array(
-            'post_type' => 'suivdein_post',
-            'posts_per_page' => -1,
-            'fields' => 'ids',
-            'tax_query' => array(
-                array(
-                    'taxonomy' => 'suivdein_projet',
-                    'field' => 'term_id',
-                    'terms' => $term_id,
+
+        // Compter les interventions terminées pour ce projet.
+        $query = new WP_Query(
+            array(
+                'post_type'              => SUIVDEIN_POST_TYPE,
+                'post_status'            => 'publish',
+                'posts_per_page'         => 1,
+                'fields'                 => 'ids',
+                'no_found_rows'          => false,
+                'update_post_meta_cache' => false,
+                'update_post_term_cache' => false,
+                'tax_query'              => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+                    array(
+                        'taxonomy' => SUIVDEIN_TAXONOMY,
+                        'field'    => 'term_id',
+                        'terms'    => (int) $term_id,
+                    ),
                 ),
-            ),
-            'meta_query' => array(
-                array(
-                    'key' => '_intervention_terminee',
-                    'value' => '1',
-                    'compare' => '='
-                )
+                'meta_query'             => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+                    array(
+                        'key'   => SUIVDEIN_Post_Types::META_TERMINEE,
+                        'value' => '1',
+                    ),
+                ),
             )
         );
-        
-        $query = new WP_Query($args);
-        $used = $query->found_posts;
-        $remaining = max(0, $quota - $used);
-        $percentage = $quota > 0 ? ($used / $quota) * 100 : 0;
-        
+
+        $used       = (int) $query->found_posts;
+        $remaining  = max(0, $quota - $used);
+        $percentage = ($used / $quota) * 100;
+
         return array(
-            'quota' => (int) $quota,
-            'used' => $used,
-            'remaining' => $remaining,
-            'percentage' => round($percentage, 2)
+            'quota'      => $quota,
+            'used'       => $used,
+            'remaining'  => $remaining,
+            'percentage' => round($percentage, 2),
         );
     }
 }

@@ -1,24 +1,24 @@
 <?php
 /**
  * Template pour la meta box des interventions
- * 
+ *
  * @package SuiviInterventions
  * @since 1.0.0
+ *
+ * @var WP_Post $post Intervention courante.
  */
 
-// Empêcher l'accès direct
+// Empêcher l'accès direct.
 if (!defined('ABSPATH')) {
     exit;
 }
 
-// Récupérer les données existantes
-$suivdein_intervention_meta = SUIVDEIN_Post_Types::get_intervention_meta($post->ID);
-$suivdein_date_intervention = $suivdein_intervention_meta['date_intervention'];
+$suivdein_intervention_meta     = SUIVDEIN_Post_Types::get_intervention_meta($post->ID);
+$suivdein_date_intervention     = $suivdein_intervention_meta['date_intervention'];
 $suivdein_intervention_terminee = $suivdein_intervention_meta['intervention_terminee'];
-$suivdein_description = $suivdein_intervention_meta['description'];
+$suivdein_description           = $suivdein_intervention_meta['description'];
 
-// Nonce pour la sécurité
-wp_nonce_field('intervention_meta_box', 'intervention_meta_nonce');
+wp_nonce_field('suivdein_save_intervention', 'suivdein_intervention_nonce');
 ?>
 
 <table class="form-table" role="presentation">
@@ -31,10 +31,10 @@ wp_nonce_field('intervention_meta_box', 'intervention_meta_nonce');
                 </label>
             </th>
             <td>
-                <input 
-                    type="date" 
-                    id="date_intervention" 
-                    name="date_intervention" 
+                <input
+                    type="date"
+                    id="date_intervention"
+                    name="suivdein_date_intervention"
                     value="<?php echo esc_attr($suivdein_date_intervention); ?>"
                     class="regular-text"
                     required
@@ -44,7 +44,7 @@ wp_nonce_field('intervention_meta_box', 'intervention_meta_nonce');
                 </p>
             </td>
         </tr>
-        
+
         <tr>
             <th scope="row">
                 <?php esc_html_e('Statut de l\'intervention', 'suivi-des-interventions'); ?>
@@ -55,11 +55,11 @@ wp_nonce_field('intervention_meta_box', 'intervention_meta_nonce');
                         <span><?php esc_html_e('Statut de l\'intervention', 'suivi-des-interventions'); ?></span>
                     </legend>
                     <label for="intervention_terminee">
-                        <input 
-                            type="checkbox" 
-                            id="intervention_terminee" 
-                            name="intervention_terminee" 
-                            value="1" 
+                        <input
+                            type="checkbox"
+                            id="intervention_terminee"
+                            name="suivdein_terminee"
+                            value="1"
                             <?php checked($suivdein_intervention_terminee, '1'); ?>
                         />
                         <?php esc_html_e('Intervention terminée', 'suivi-des-interventions'); ?>
@@ -70,10 +70,10 @@ wp_nonce_field('intervention_meta_box', 'intervention_meta_nonce');
                 </fieldset>
             </td>
         </tr>
-        
+
         <tr>
             <th scope="row">
-                <label for="intervention_description">
+                <label for="suivdein_description">
                     <?php esc_html_e('Description détaillée', 'suivi-des-interventions'); ?>
                 </label>
             </th>
@@ -81,12 +81,13 @@ wp_nonce_field('intervention_meta_box', 'intervention_meta_nonce');
                 <?php
                 wp_editor(
                     $suivdein_description,
-                    'intervention_description',
+                    'suivdein_description',
                     array(
+                        'textarea_name' => 'suivdein_description',
                         'textarea_rows' => 5,
                         'media_buttons' => false,
-                        'teeny' => true,
-                        'quicktags' => false
+                        'teeny'         => true,
+                        'quicktags'     => false,
                     )
                 );
                 ?>

@@ -1,78 +1,48 @@
 <?php
 /**
- * Plugin Name: Suivi des Interventions
- * Plugin URI: https://github.com/fabricelifaa/suivi-interventions/releases
- * Description: 📋 Professional plugin for tracking interventions and updates
- * Version: 1.2.3
- * Author: FAB2DEV
- * Text Domain: suivi-des-interventions
- * Domain Path: /languages
- * License: GPLv2
+ * Plugin Name:       Suivi des Interventions
+ * Plugin URI:        https://github.com/fabricelifaa/suivi-interventions
+ * Description:       Professional plugin for tracking interventions, projects, quotas and client access.
+ * Version:           1.3.0
+ * Requires at least: 6.6
+ * Requires PHP:      7.4
+ * Author:            FAB2DEV
+ * Author URI:        https://github.com/fabricelifaa
+ * License:           GPLv2 or later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       suivi-des-interventions
+ * Domain Path:       /languages
+ *
+ * @package SuiviInterventions
  */
 
-// Empêcher l'accès direct
+// Empêcher l'accès direct.
 if (!defined('ABSPATH')) {
     exit;
 }
 
-// Définir les constantes du plugin
-if (!defined('SUIVDEIN_VERSION')) {
-    define('SUIVDEIN_VERSION', '1.0.0');
-}
+define('SUIVDEIN_VERSION', '1.3.0');
+define('SUIVDEIN_PLUGIN_FILE', __FILE__);
+define('SUIVDEIN_PLUGIN_DIR', plugin_dir_path(__FILE__));
+define('SUIVDEIN_PLUGIN_URL', plugin_dir_url(__FILE__));
+define('SUIVDEIN_PLUGIN_BASENAME', plugin_basename(__FILE__));
 
-if (!defined('SUIVDEIN_PLUGIN_DIR')) {
-    define('SUIVDEIN_PLUGIN_DIR', plugin_dir_path(__FILE__));
-}
+// Identifiants (préfixés) utilisés par le plugin.
+define('SUIVDEIN_POST_TYPE', 'suivdein_post');
+define('SUIVDEIN_TAXONOMY', 'suivdein_projet');
+define('SUIVDEIN_CLIENT_ROLE', 'suivdein_client');
 
-if (!defined('SUIVDEIN_PLUGIN_URL')) {
-    define('SUIVDEIN_PLUGIN_URL', plugin_dir_url(__FILE__));
-}
+require_once SUIVDEIN_PLUGIN_DIR . 'includes/functions-helper.php';
+require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-post-types.php';
+require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-taxonomies.php';
+require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-user-roles.php';
+require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-admin.php';
+require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-client-restrictions.php';
+require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-client-management.php';
+require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-client-dashboard.php';
+require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-suivi-interventions.php';
 
-if (!defined('SUIVI_INTERVENTIONS_PLUGIN_BASENAME')) {
-    define('SUIVI_INTERVENTIONS_PLUGIN_BASENAME', plugin_basename(__FILE__));
-}
+register_activation_hook(__FILE__, array('SUIVDEIN_Plugin', 'activate'));
+register_deactivation_hook(__FILE__, array('SUIVDEIN_Plugin', 'deactivate'));
 
-/**
- * Charger les fichiers requis
- */
-function suivdein_load_files() {
-    // Charger la classe principale
-    require_once SUIVDEIN_PLUGIN_DIR . 'includes/functions-helper.php';
-    require_once SUIVDEIN_PLUGIN_DIR . 'includes/class-suivi-interventions.php';
-}
-
-/**
- * Initialiser le plugin
- */
-function suivdein_init() {
-    suivdein_load_files();
-    
-    // Instancier la classe principale
-    $plugin = Suivi_Interventions::get_instance();
-    $plugin->run();
-}
-
-/**
- * Activation du plugin
- */
-function suivdein_activate() {
-    suivdein_load_files();
-    $plugin = Suivi_Interventions::get_instance();
-    $plugin->activate();
-}
-
-/**
- * Désactivation du plugin
- */
-function suivdein_deactivate() {
-    suivdein_load_files();
-    $plugin = Suivi_Interventions::get_instance();
-    $plugin->deactivate();
-}
-
-// Hooks d'activation et désactivation
-register_activation_hook(__FILE__, 'suivdein_activate');
-register_deactivation_hook(__FILE__, 'suivdein_deactivate');
-
-// Initialiser le plugin - PRIORITÉ HAUTE pour s'assurer du chargement
-add_action('init', 'suivdein_init', 2);
+add_action('plugins_loaded', array('SUIVDEIN_Plugin', 'get_instance'));
