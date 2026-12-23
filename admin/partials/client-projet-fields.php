@@ -16,12 +16,12 @@ $suivdein_client_company = get_user_meta($user->ID, SUIVDEIN_User_Roles::META_CO
 $suivdein_client_phone = get_user_meta($user->ID, SUIVDEIN_User_Roles::META_PHONE, true);
 ?>
 
-<h3><?php esc_html_e('Informations Client', 'suivi-des-interventions'); ?></h3>
+<h3><?php esc_html_e('Customer Info', 'e-interventions-tracker'); ?></h3>
 
 <table class="form-table">
     <tr>
         <th>
-            <label for="client_company"><?php esc_html_e('Société/Organisation', 'suivi-des-interventions'); ?></label>
+            <label for="client_company"><?php esc_html_e('Company/Organization', 'e-interventions-tracker'); ?></label>
         </th>
         <td>
             <input 
@@ -31,13 +31,13 @@ $suivdein_client_phone = get_user_meta($user->ID, SUIVDEIN_User_Roles::META_PHON
                 value="<?php echo esc_attr($suivdein_client_company); ?>" 
                 class="regular-text" 
             />
-            <p class="description"><?php esc_html_e('Nom de la société ou organisation du client.', 'suivi-des-interventions'); ?></p>
+            <p class="description"><?php esc_html_e('Name of the client\'s company or organization.', 'e-interventions-tracker'); ?></p>
         </td>
     </tr>
     
     <tr>
         <th>
-            <label for="client_contact_phone"><?php esc_html_e('Téléphone de contact', 'suivi-des-interventions'); ?></label>
+            <label for="client_contact_phone"><?php esc_html_e('Contact phone number', 'e-interventions-tracker'); ?></label>
         </th>
         <td>
             <input 
@@ -47,17 +47,17 @@ $suivdein_client_phone = get_user_meta($user->ID, SUIVDEIN_User_Roles::META_PHON
                 value="<?php echo esc_attr($suivdein_client_phone); ?>" 
                 class="regular-text" 
             />
-            <p class="description"><?php esc_html_e('Numéro de téléphone de contact du client.', 'suivi-des-interventions'); ?></p>
+            <p class="description"><?php esc_html_e('Client\'s contact phone number.', 'e-interventions-tracker'); ?></p>
         </td>
     </tr>
 </table>
 
-<h3><?php esc_html_e('Projets autorisés', 'suivi-des-interventions'); ?></h3>
+<h3><?php esc_html_e('Authorized projects', 'e-interventions-tracker'); ?></h3>
 
 <table class="form-table">
     <tr>
         <th>
-            <label><?php esc_html_e('Projets', 'suivi-des-interventions'); ?></label>
+            <label><?php esc_html_e('Projects', 'e-interventions-tracker'); ?></label>
         </th>
         <td>
             <?php wp_nonce_field('suivdein_save_client_projets', 'suivdein_client_projets_nonce'); ?>
@@ -86,7 +86,7 @@ $suivdein_client_phone = get_user_meta($user->ID, SUIVDEIN_User_Roles::META_PHON
                                         <small>
                                             <?php
                                             /* translators: %1$d = quota, %2$d = used, %3$.1f = percentage with one decimal */printf(
-                                                esc_html__('Quota: %1$d interventions | Utilisé: %2$d (%3$.1f%%)', 'suivi-des-interventions'),
+                                                esc_html__('Quota: %1$d interventions | Used: %2$d (%3$.1f%%)', 'e-interventions-tracker'),
                                                 (int) $suivdein_progression['quota'],
                                                 (int) $suivdein_progression['used'],
                                                 (float) $suivdein_progression['percentage']
@@ -113,7 +113,7 @@ $suivdein_client_phone = get_user_meta($user->ID, SUIVDEIN_User_Roles::META_PHON
                                 <?php if ($suivdein_projet_meta['date_expiration']) : ?>
                                     <div class="projet-expiration">
                                         <small>
-                                            <strong><?php esc_html_e('Expiration:', 'suivi-des-interventions'); ?></strong>
+                                            <strong><?php esc_html_e('Expiration:', 'e-interventions-tracker'); ?></strong>
                                             <?php echo esc_html(date_i18n(get_option('date_format'), strtotime($suivdein_projet_meta['date_expiration']))); ?>
                                         </small>
                                     </div>
@@ -123,7 +123,7 @@ $suivdein_client_phone = get_user_meta($user->ID, SUIVDEIN_User_Roles::META_PHON
                                     <div class="projet-url">
                                         <small>
                                             <a href="<?php echo esc_url($suivdein_projet_meta['projet_url']); ?>" target="_blank" rel="noopener noreferrer">
-                                                <?php esc_html_e('Voir le site', 'suivi-des-interventions'); ?> ↗
+                                                <?php esc_html_e('Visit the website', 'e-interventions-tracker'); ?> ↗
                                             </a>
                                         </small>
                                     </div>
@@ -134,23 +134,23 @@ $suivdein_client_phone = get_user_meta($user->ID, SUIVDEIN_User_Roles::META_PHON
                 </div>
                 
                 <p class="description">
-                    <?php esc_html_e('Sélectionnez les projets que ce client peut voir. Le client ne pourra consulter que les interventions liées à ces projets.', 'suivi-des-interventions'); ?>
+                    <?php esc_html_e('Select the projects that this client can see. The client will only be able to view the interventions related to these projects.', 'e-interventions-tracker'); ?>
                 </p>
                 
                 <div class="client-projets-actions">
                     <button type="button" id="select-all-projets" class="button">
-                        <?php esc_html_e('Tout sélectionner', 'suivi-des-interventions'); ?>
+                        <?php esc_html_e('Select all', 'e-interventions-tracker'); ?>
                     </button>
                     <button type="button" id="deselect-all-projets" class="button">
-                        <?php esc_html_e('Tout désélectionner', 'suivi-des-interventions'); ?>
+                        <?php esc_html_e('Deselect all', 'e-interventions-tracker'); ?>
                     </button>
                 </div>
                 
             <?php else : ?>
                 <p class="no-projets">
-                    <?php esc_html_e('Aucun projet disponible.', 'suivi-des-interventions'); ?>
+                    <?php esc_html_e('No projects available.', 'e-interventions-tracker'); ?>
                     <a href="<?php echo esc_url(admin_url('edit-tags.php?taxonomy=' . SUIVDEIN_TAXONOMY . '&post_type=' . SUIVDEIN_POST_TYPE)); ?>">
-                        <?php esc_html_e('Créez d\'abord des projets', 'suivi-des-interventions'); ?> →
+                        <?php esc_html_e('Create projects first', 'e-interventions-tracker'); ?> →
                     </a>
                 </p>
             <?php endif; ?>
@@ -159,7 +159,7 @@ $suivdein_client_phone = get_user_meta($user->ID, SUIVDEIN_User_Roles::META_PHON
 </table>
 
 <?php if (!empty($selected_projets)) : ?>
-<h3><?php esc_html_e('Résumé des accès', 'suivi-des-interventions'); ?></h3>
+<h3><?php esc_html_e('Access summary', 'e-interventions-tracker'); ?></h3>
 <div class="client-access-summary">
     <div class="access-stats">
         <?php 
@@ -167,15 +167,15 @@ $suivdein_client_phone = get_user_meta($user->ID, SUIVDEIN_User_Roles::META_PHON
         ?>
         <div class="stat-item">
             <span class="stat-number"><?php echo esc_html($suivdein_stats['projets_count']); ?></span>
-            <span class="stat-label"><?php esc_html_e('Projet(s) autorisé(s)', 'suivi-des-interventions'); ?></span>
+            <span class="stat-label"><?php esc_html_e('Authorized project(s)', 'e-interventions-tracker'); ?></span>
         </div>
         <div class="stat-item">
             <span class="stat-number"><?php echo esc_html($suivdein_stats['total_interventions']); ?></span>
-            <span class="stat-label"><?php esc_html_e('Intervention(s) visible(s)', 'suivi-des-interventions'); ?></span>
+            <span class="stat-label"><?php esc_html_e('Visible intervention(s)', 'e-interventions-tracker'); ?></span>
         </div>
         <div class="stat-item">
             <span class="stat-number"><?php echo esc_html($suivdein_stats['interventions_terminees']); ?></span>
-            <span class="stat-label"><?php esc_html_e('Terminée(s)', 'suivi-des-interventions'); ?></span>
+            <span class="stat-label"><?php esc_html_e('Finished', 'e-interventions-tracker'); ?></span>
         </div>
     </div>
 </div>

@@ -1,10 +1,10 @@
-=== Suivi des Interventions ===
+=== e-Interventions tracker ===
 Contributors: fabricelifaa
 Tags: interventions, maintenance, clients, projects, tracking
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Track technical interventions on your clients' websites, manage per-project quot
 
 == Description ==
 
-Suivi des Interventions helps agencies and freelancers track the technical interventions performed across multiple web projects. It provides quotas per project, client accounts and fine-grained access control.
+e-Interventions tracker helps agencies and freelancers track the technical interventions performed across multiple web projects. It provides quotas per project, client accounts and fine-grained access control.
 
 = Intervention management =
 
@@ -42,11 +42,11 @@ Suivi des Interventions helps agencies and freelancers track the technical inter
 
 == Installation ==
 
-1. Upload the `suivi-des-interventions` folder to `/wp-content/plugins/`, or install the plugin from the WordPress plugins screen.
+1. Upload the `e-interventions-tracker` folder to `/wp-content/plugins/`, or install the plugin from the WordPress plugins screen.
 2. Activate the plugin through the "Plugins" screen.
-3. Create projects in *Interventions > Projets*.
-4. Create users with the "Client" role and assign them projects (*Users > Edit*, or *Interventions > Clients & Projets*).
-5. Add interventions in *Interventions > Ajouter une intervention*.
+3. Create projects in *Interventions > Projects*.
+4. Create users with the "Client" role and assign them projects (*Users > Edit*, or *Interventions > Clients & Projects*).
+5. Add interventions in *Interventions > Add a new intervention*.
 
 == Frequently Asked Questions ==
 
@@ -75,6 +75,11 @@ Deleting the plugin from the Plugins screen removes all interventions, projects,
 
 == Changelog ==
 
+= 1.3.1 =
+* Renamed the plugin to "e-Interventions tracker" (formerly "Suivi des Interventions"); the text domain is now `e-interventions-tracker`.
+* Source strings are now in English; translations are managed on translate.wordpress.org.
+* Admin menus now use the default WordPress menu position.
+
 = 1.3.0 =
 * Security: interventions now use the standard post capabilities (subscribers can no longer edit them).
 * Security: nonce, capability and input validation on every form and AJAX handler; escaped output everywhere.
@@ -93,6 +98,9 @@ Deleting the plugin from the Plugins screen removes all interventions, projects,
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.3.1 =
+New plugin name and text domain. Existing data is kept.
 
 = 1.3.0 =
 Security and compatibility release. Data from previous versions is migrated automatically.

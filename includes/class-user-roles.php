@@ -35,7 +35,7 @@ class SUIVDEIN_User_Roles {
 
         add_role(
             SUIVDEIN_CLIENT_ROLE,
-            __('Client', 'suivi-des-interventions'),
+            __('Client', 'e-interventions-tracker'),
             array('read' => true)
         );
     }

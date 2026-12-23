@@ -1,5 +1,5 @@
 /**
- * Scripts JavaScript pour l'administration du plugin Suivi des Interventions
+ * Scripts JavaScript pour l'administration du plugin e-Interventions tracker
  *
  * @package SuiviInterventions
  * @since 1.0.0
@@ -136,7 +136,7 @@
           $(this).val(0);
         } else if (value > 1000) {
           $(this).after(
-            $('<p id="quota-feedback" style="color: #d63384; font-size: 12px; margin-top: 5px;"></p>').text('⚠ ' + __('Ce quota semble très élevé. Êtes-vous sûr ?', 'suivi-des-interventions'))
+            $('<p id="quota-feedback" style="color: #d63384; font-size: 12px; margin-top: 5px;"></p>').text('⚠ ' + __('This quota seems very high. Are you sure?', 'e-interventions-tracker'))
           );
         }
       });
@@ -176,13 +176,16 @@
       } else {
         // Créer et afficher les détails
         const quotaText = $container.find(".quota-text").text();
+        // Extraire les nombres (restant/quota, pourcentage) sans dépendre de la langue.
+        const numbers = quotaText.match(/((\d+)\/\d+)\D+([\d.,]+)\s*%/);
         const detailsHtml =
           '<div class="quota-details" style="margin-top: 8px; padding: 8px; background: #f8f9fa; border-radius: 4px; font-size: 11px; border-left: 3px solid #0073aa;">' +
-          "<strong>" + __("Détails :", 'suivi-des-interventions') + "</strong><br>" +
-          quotaText
-            .replace(/\(|\)/g, "")
-            .replace("restant", "<br>• Restant :")
-            .replace("%", "%<br>• Pourcentage utilisé") +
+          "<strong>" + __('Details:', 'e-interventions-tracker') + "</strong><br>" +
+          (numbers
+            ? numbers[1] +
+              "<br>• " + __('Remaining:', 'e-interventions-tracker') + " " + numbers[2] +
+              "<br>• " + __('Percentage used:', 'e-interventions-tracker') + " " + numbers[3] + "%"
+            : "") +
           "</div>";
 
         $container.append(detailsHtml);
@@ -225,7 +228,7 @@
 
       if (dateFrom && dateTo && new Date(dateFrom) > new Date(dateTo)) {
         $('input[name="suivdein_date_to"]').after(
-          $('<p id="date-range-error" style="color: #d63384; font-size: 12px; margin-top: 5px;"></p>').text('⚠ ' + __('La date de fin doit être postérieure à la date de début.', 'suivi-des-interventions'))
+          $('<p id="date-range-error" style="color: #d63384; font-size: 12px; margin-top: 5px;"></p>').text('⚠ ' + __('The end date must be after the start date.', 'e-interventions-tracker'))
         );
       }
     },
@@ -259,7 +262,7 @@
         $('<span id="search-results-count" style="margin-left: 10px; color: #666;"></span>').text(
           "(" +
             /* translators: %d: number of results */
-            sprintf(_n("%d résultat trouvé", "%d résultats trouvés", visibleRows, 'suivi-des-interventions'), visibleRows) +
+            sprintf(_n('%d result found', '%d results found', visibleRows, 'e-interventions-tracker'), visibleRows) +
             ")"
         )
       );
@@ -285,7 +288,7 @@
       if (!isValid) {
         e.preventDefault();
         SuiviInterventions.showNotification(
-          __("Veuillez remplir tous les champs requis.", 'suivi-des-interventions'),
+          __('Please fill in all required fields.', 'e-interventions-tracker'),
           "error"
         );
         return false;
@@ -305,7 +308,7 @@
       if ($(".reset-filters-btn").length) return;
 
       const resetButton =
-        $('<button type="button" class="button reset-filters-btn" style="margin-left: 5px;"></button>').text(__("Réinitialiser", 'suivi-des-interventions'));
+        $('<button type="button" class="button reset-filters-btn" style="margin-left: 5px;"></button>').text(__('Reset', 'e-interventions-tracker'));
       // Uniquement dans la zone des filtres (pas à côté des actions groupées).
       $(".tablenav.top .actions").not(".bulkactions").first().append(resetButton);
 
@@ -513,12 +516,12 @@
           $('<strong style="color: green;"></strong>').text(
             "✓ " +
               /* translators: %d: number of days */
-              sprintf(_n("Expire dans %d jour", "Expire dans %d jours", diffDays, 'suivi-des-interventions'), diffDays)
+              sprintf(_n('Expires in %d day', 'Expires in %d days', diffDays, 'e-interventions-tracker'), diffDays)
           )
         );
       } else if (selectedDate && selectedDate <= today) {
         $preview.html(
-          $('<strong style="color: red;"></strong>').text('⚠ ' + __("Cette date est déjà passée", 'suivi-des-interventions'))
+          $('<strong style="color: red;"></strong>').text('⚠ ' + __('This date is already in the past', 'e-interventions-tracker'))
         );
       } else {
         $preview.html("");
@@ -578,14 +581,14 @@
           .append(
             $("<h4></h4>").text(
               /* translators: %d: number of selected projects */
-              sprintf(__("Projets sélectionnés (%d) :", 'suivi-des-interventions'), selectedProjects.length)
+              sprintf(__('Selected projects (%d):', 'e-interventions-tracker'), selectedProjects.length)
             )
           )
           .append($list);
         $preview.addClass("has-projects");
       } else {
         $preview.html(
-          $('<h4 style="color: #d63384;"></h4>').text('⚠ ' + __("Aucun projet sélectionné - Ce client ne pourra voir aucune intervention", 'suivi-des-interventions'))
+          $('<h4 style="color: #d63384;"></h4>').text('⚠ ' + __('No project selected - This client will not be able to see any interventions', 'e-interventions-tracker'))
         );
         $preview.removeClass("has-projects");
       }

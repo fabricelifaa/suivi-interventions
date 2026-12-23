@@ -39,10 +39,10 @@ class SUIVDEIN_Admin {
             $new_columns['cb'] = $columns['cb'];
         }
         $new_columns['title']                       = $columns['title'];
-        $new_columns['suivdein_date']               = __('Date d\'intervention', 'suivi-des-interventions');
-        $new_columns['taxonomy-' . SUIVDEIN_TAXONOMY] = __('Projet', 'suivi-des-interventions');
-        $new_columns['suivdein_quota']              = __('Progression Quota', 'suivi-des-interventions');
-        $new_columns['suivdein_status']             = __('Statut', 'suivi-des-interventions');
+        $new_columns['suivdein_date']               = __('Date of intervention', 'e-interventions-tracker');
+        $new_columns['taxonomy-' . SUIVDEIN_TAXONOMY] = __('Project', 'e-interventions-tracker');
+        $new_columns['suivdein_quota']              = __('Quota Progression', 'e-interventions-tracker');
+        $new_columns['suivdein_status']             = __('Status', 'e-interventions-tracker');
         $new_columns['date']                        = $columns['date'];
 
         return $new_columns;
@@ -61,7 +61,7 @@ class SUIVDEIN_Admin {
                 if ($date) {
                     echo '<span class="intervention-date">' . esc_html(suivdein_format_date($date)) . '</span>';
                 } else {
-                    echo '<span class="inline-intervention-date-empty">' . esc_html__('Non définie', 'suivi-des-interventions') . '</span>';
+                    echo '<span class="inline-intervention-date-empty">' . esc_html__('Not defined', 'e-interventions-tracker') . '</span>';
                 }
                 break;
 
@@ -71,15 +71,15 @@ class SUIVDEIN_Admin {
                     // Afficher seulement le premier projet.
                     $this->render_progress_bar(SUIVDEIN_Taxonomies::get_projet_progression($terms[0]->term_id));
                 } else {
-                    echo '<span class="no-quota">' . esc_html__('Pas de quota', 'suivi-des-interventions') . '</span>';
+                    echo '<span class="no-quota">' . esc_html__('No quota', 'e-interventions-tracker') . '</span>';
                 }
                 break;
 
             case 'suivdein_status':
                 if ('1' === get_post_meta($post_id, SUIVDEIN_Post_Types::META_TERMINEE, true)) {
-                    echo '<span class="status-completed">✓ ' . esc_html__('Terminée', 'suivi-des-interventions') . '</span>';
+                    echo '<span class="status-completed">✓ ' . esc_html__('Finished', 'e-interventions-tracker') . '</span>';
                 } else {
-                    echo '<span class="inline-status-pending">⏳ ' . esc_html__('En cours', 'suivi-des-interventions') . '</span>';
+                    echo '<span class="inline-status-pending">⏳ ' . esc_html__('In progress', 'e-interventions-tracker') . '</span>';
                 }
                 break;
         }
@@ -102,7 +102,7 @@ class SUIVDEIN_Admin {
                 <?php
                 printf(
                     /* translators: %1$d: remaining, %2$d: quota, %3$.1f: percentage with one decimal */
-                    esc_html__('%1$d/%2$d restant (%3$.1f%%)', 'suivi-des-interventions'),
+                    esc_html__('%1$d/%2$d remaining (%3$.1f%% used)', 'e-interventions-tracker'),
                     (int) $progression['remaining'],
                     (int) $progression['quota'],
                     (float) $percentage
@@ -137,13 +137,13 @@ class SUIVDEIN_Admin {
 
         $filters = $this->get_request_filters();
 
-        echo '<input type="date" name="suivdein_date_from" value="' . esc_attr($filters['date_from']) . '" aria-label="' . esc_attr__('Date de début', 'suivi-des-interventions') . '" />';
-        echo '<input type="date" name="suivdein_date_to" value="' . esc_attr($filters['date_to']) . '" aria-label="' . esc_attr__('Date de fin', 'suivi-des-interventions') . '" />';
+        echo '<input type="date" name="suivdein_date_from" value="' . esc_attr($filters['date_from']) . '" aria-label="' . esc_attr__('Start date', 'e-interventions-tracker') . '" />';
+        echo '<input type="date" name="suivdein_date_to" value="' . esc_attr($filters['date_to']) . '" aria-label="' . esc_attr__('End date', 'e-interventions-tracker') . '" />';
 
         echo '<select name="suivdein_status">';
-        echo '<option value="">' . esc_html__('Tous les statuts', 'suivi-des-interventions') . '</option>';
-        echo '<option value="completed"' . selected($filters['status'], 'completed', false) . '>' . esc_html__('Terminées', 'suivi-des-interventions') . '</option>';
-        echo '<option value="pending"' . selected($filters['status'], 'pending', false) . '>' . esc_html__('En cours', 'suivi-des-interventions') . '</option>';
+        echo '<option value="">' . esc_html__('All statuses', 'e-interventions-tracker') . '</option>';
+        echo '<option value="completed"' . selected($filters['status'], 'completed', false) . '>' . esc_html__('Finished', 'e-interventions-tracker') . '</option>';
+        echo '<option value="pending"' . selected($filters['status'], 'pending', false) . '>' . esc_html__('In progress', 'e-interventions-tracker') . '</option>';
         echo '</select>';
 
         $projets = get_terms(array('taxonomy' => SUIVDEIN_TAXONOMY, 'hide_empty' => false));
@@ -152,7 +152,7 @@ class SUIVDEIN_Admin {
         }
 
         echo '<select name="suivdein_projet_filter">';
-        echo '<option value="">' . esc_html__('Tous les projets', 'suivi-des-interventions') . '</option>';
+        echo '<option value="">' . esc_html__('All projects', 'e-interventions-tracker') . '</option>';
         foreach ($projets as $projet) {
             echo '<option value="' . esc_attr($projet->term_id) . '"' . selected($filters['projet'], (int) $projet->term_id, false) . '>' . esc_html($projet->name) . '</option>';
         }
@@ -308,17 +308,17 @@ class SUIVDEIN_Admin {
             true
         );
 
-        wp_set_script_translations('suivdein-admin', 'suivi-des-interventions', SUIVDEIN_PLUGIN_DIR . 'languages');
+        wp_set_script_translations('suivdein-admin', 'e-interventions-tracker');
 
         wp_localize_script(
             'suivdein-admin',
             'suivdeinAdminError',
             array(
-                'msg'             => __('La date d\'intervention est requise.', 'suivi-des-interventions'),
-                'quotaMsg'        => __('Cette intervention sera comptabilisée dans le quota', 'suivi-des-interventions'),
-                'quotaPendingMsg' => __('Cette intervention ne sera pas encore comptabilisée dans le quota', 'suivi-des-interventions'),
-                'futureDateMsg'   => __('Cette intervention est planifiée pour le futur.', 'suivi-des-interventions'),
-                'noProjectConfirm' => __('Aucun projet n\'est sélectionné. Le client ne pourra voir aucune intervention. Voulez-vous continuer ?', 'suivi-des-interventions'),
+                'msg'             => __('The date of intervention is required.', 'e-interventions-tracker'),
+                'quotaMsg'        => __('This intervention will be counted in the quota', 'e-interventions-tracker'),
+                'quotaPendingMsg' => __('This intervention will not be counted in the quota yet', 'e-interventions-tracker'),
+                'futureDateMsg'   => __('This intervention is scheduled for the future.', 'e-interventions-tracker'),
+                'noProjectConfirm' => __('No projects have been selected. The client will not be able to see any interventions. Do you want to continue?', 'e-interventions-tracker'),
             )
         );
     }

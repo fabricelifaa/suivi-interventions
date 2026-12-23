@@ -1,6 +1,6 @@
 <?php
 /**
- * Script de désinstallation du plugin Suivi des Interventions
+ * Script de désinstallation du plugin e-Interventions tracker
  *
  * Exécuté quand le plugin est supprimé via l'interface WordPress.
  * Supprime uniquement les données créées par le plugin.

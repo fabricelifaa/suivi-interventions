@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
-  <title>Suivi des Interventions</title>
+  <title>e-Interventions tracker</title>
   <path fill="#fff" d="M128 22 A106 106 0 1 1 22 128 A14 14 0 0 1 50 128 A78 78 0 1 0 128 50 A14 14 0 0 1 128 22 Z"/>
   <g fill="#fff"><circle cx="40.5" cy="99.6" r="7"/><circle cx="53.6" cy="73.9" r="7"/><circle cx="73.9" cy="53.6" r="7"/><circle cx="99.6" cy="40.5" r="7"/></g>
   <path fill="#fff" d="M78.81 137.19 L106.81 165.19 A13 13 0 0 0 125.19 165.19 L177.19 113.19 A13 13 0 0 0 158.81 94.81 L116 137.62 L97.19 118.81 A13 13 0 0 0 78.81 137.19 Z"/>

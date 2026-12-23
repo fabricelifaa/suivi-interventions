@@ -27,41 +27,41 @@ if ($suivdein_is_edit_mode) :
     ?>
     <tr class="form-field">
         <th scope="row">
-            <label for="quota"><?php esc_html_e('Quota d\'interventions', 'suivi-des-interventions'); ?></label>
+            <label for="quota"><?php esc_html_e('Intervention quota', 'e-interventions-tracker'); ?></label>
         </th>
         <td>
             <input type="number" name="suivdein_quota" id="quota" value="<?php echo esc_attr($suivdein_meta['quota']); ?>" min="0" class="regular-text" />
-            <p class="description"><?php esc_html_e('Nombre maximum d\'interventions autorisées pour ce projet.', 'suivi-des-interventions'); ?></p>
+            <p class="description"><?php esc_html_e('Maximum number of interventions allowed for this project.', 'e-interventions-tracker'); ?></p>
         </td>
     </tr>
 
     <tr class="form-field">
         <th scope="row">
-            <label for="date_expiration"><?php esc_html_e('Date d\'expiration du quota', 'suivi-des-interventions'); ?></label>
+            <label for="date_expiration"><?php esc_html_e('Quota expiration date', 'e-interventions-tracker'); ?></label>
         </th>
         <td>
             <input type="date" name="suivdein_date_expiration" id="date_expiration" value="<?php echo esc_attr($suivdein_meta['date_expiration']); ?>" class="regular-text" />
-            <p class="description"><?php esc_html_e('Date à partir de laquelle le quota sera réinitialisé (optionnel).', 'suivi-des-interventions'); ?></p>
+            <p class="description"><?php esc_html_e('Date from which the quota will be reset (optional).', 'e-interventions-tracker'); ?></p>
         </td>
     </tr>
 
     <tr class="form-field">
         <th scope="row">
-            <label for="projet_url"><?php esc_html_e('URL du projet', 'suivi-des-interventions'); ?></label>
+            <label for="projet_url"><?php esc_html_e('Project URL', 'e-interventions-tracker'); ?></label>
         </th>
         <td>
             <input type="url" name="suivdein_projet_url" id="projet_url" value="<?php echo esc_attr($suivdein_meta['projet_url']); ?>" class="regular-text" />
-            <p class="description"><?php esc_html_e('URL du site web ou du projet (optionnel).', 'suivi-des-interventions'); ?></p>
+            <p class="description"><?php esc_html_e('Website or project URL (optional).', 'e-interventions-tracker'); ?></p>
         </td>
     </tr>
 
     <tr class="form-field">
         <th scope="row">
-            <label for="client_info"><?php esc_html_e('Informations client', 'suivi-des-interventions'); ?></label>
+            <label for="client_info"><?php esc_html_e('Customer Info', 'e-interventions-tracker'); ?></label>
         </th>
         <td>
             <textarea name="suivdein_client_info" id="client_info" rows="4" cols="50" class="large-text"><?php echo esc_textarea($suivdein_meta['client_info']); ?></textarea>
-            <p class="description"><?php esc_html_e('Informations sur le client : contact, notes spéciales, etc. (optionnel).', 'suivi-des-interventions'); ?></p>
+            <p class="description"><?php esc_html_e('Customer information: contact details, special notes, etc. (optional).', 'e-interventions-tracker'); ?></p>
         </td>
     </tr>
 
@@ -73,7 +73,7 @@ if ($suivdein_is_edit_mode) :
         ?>
     <tr class="form-field">
         <th scope="row">
-            <?php esc_html_e('Progression actuelle', 'suivi-des-interventions'); ?>
+            <?php esc_html_e('Current progress', 'e-interventions-tracker'); ?>
         </th>
         <td>
             <div class="quota-progress-display">
@@ -84,13 +84,13 @@ if ($suivdein_is_edit_mode) :
                     <strong>
                         <?php
                         /* translators: %1$d: used, %2$d: quota */
-                        printf(esc_html__('%1$d interventions terminées sur %2$d autorisées', 'suivi-des-interventions'), (int) $suivdein_progression['used'], (int) $suivdein_progression['quota']);
+                        printf(esc_html__('%1$d interventions completed out of %2$d authorized', 'e-interventions-tracker'), (int) $suivdein_progression['used'], (int) $suivdein_progression['quota']);
                         ?>
                     </strong><br>
                     <span class="quota-details">
                         <?php
                         /* translators: %1$d: remaining, %2$.1f: percentage */
-                        printf(esc_html__('Restant : %1$d | Pourcentage utilisé : %2$.1f%%', 'suivi-des-interventions'), (int) $suivdein_progression['remaining'], (float) $suivdein_percentage);
+                        printf(esc_html__('Remaining: %1$d | Percentage used: %2$.1f%%', 'e-interventions-tracker'), (int) $suivdein_progression['remaining'], (float) $suivdein_percentage);
                         ?>
                     </span>
                 </p>
@@ -101,26 +101,26 @@ if ($suivdein_is_edit_mode) :
 
 <?php else : ?>
     <div class="form-field">
-        <label for="quota"><?php esc_html_e('Quota d\'interventions', 'suivi-des-interventions'); ?></label>
+        <label for="quota"><?php esc_html_e('Intervention quota', 'e-interventions-tracker'); ?></label>
         <input type="number" name="suivdein_quota" id="quota" min="0" class="regular-text" />
-        <p><?php esc_html_e('Nombre maximum d\'interventions autorisées pour ce projet.', 'suivi-des-interventions'); ?></p>
+        <p><?php esc_html_e('Maximum number of interventions allowed for this project.', 'e-interventions-tracker'); ?></p>
     </div>
 
     <div class="form-field">
-        <label for="date_expiration"><?php esc_html_e('Date d\'expiration du quota', 'suivi-des-interventions'); ?></label>
+        <label for="date_expiration"><?php esc_html_e('Quota expiration date', 'e-interventions-tracker'); ?></label>
         <input type="date" name="suivdein_date_expiration" id="date_expiration" class="regular-text" />
-        <p><?php esc_html_e('Date à partir de laquelle le quota sera réinitialisé (optionnel).', 'suivi-des-interventions'); ?></p>
+        <p><?php esc_html_e('Date from which the quota will be reset (optional).', 'e-interventions-tracker'); ?></p>
     </div>
 
     <div class="form-field">
-        <label for="projet_url"><?php esc_html_e('URL du projet', 'suivi-des-interventions'); ?></label>
+        <label for="projet_url"><?php esc_html_e('Project URL', 'e-interventions-tracker'); ?></label>
         <input type="url" name="suivdein_projet_url" id="projet_url" class="regular-text" placeholder="https://" />
-        <p><?php esc_html_e('URL du site web ou du projet (optionnel).', 'suivi-des-interventions'); ?></p>
+        <p><?php esc_html_e('Website or project URL (optional).', 'e-interventions-tracker'); ?></p>
     </div>
 
     <div class="form-field">
-        <label for="client_info"><?php esc_html_e('Informations client', 'suivi-des-interventions'); ?></label>
+        <label for="client_info"><?php esc_html_e('Customer Info', 'e-interventions-tracker'); ?></label>
         <textarea name="suivdein_client_info" id="client_info" rows="4" cols="50"></textarea>
-        <p><?php esc_html_e('Informations sur le client : contact, notes spéciales, etc. (optionnel).', 'suivi-des-interventions'); ?></p>
+        <p><?php esc_html_e('Customer information: contact details, special notes, etc. (optional).', 'e-interventions-tracker'); ?></p>
     </div>
 <?php endif; ?>

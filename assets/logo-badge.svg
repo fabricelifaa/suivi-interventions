@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="20" height="20">
-  <title>Suivi des Interventions</title>
+  <title>e-Interventions tracker</title>
   <g fill="currentColor">
     <path d="M128 18 A110 110 0 1 1 18 128 A17 17 0 0 1 52 128 A76 76 0 1 0 128 52 A17 17 0 0 1 128 18 Z"/>
     <path d="M74.56 137.44 L104.56 167.44 A16.5 16.5 0 0 0 127.44 167.44 L183.44 111.44 A16.5 16.5 0 0 0 160.56 88.56 L116 133.12 L97.44 114.56 A16.5 16.5 0 0 0 74.56 137.44 Z"/>

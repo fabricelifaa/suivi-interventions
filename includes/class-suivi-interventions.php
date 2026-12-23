@@ -1,6 +1,6 @@
 <?php
 /**
- * Classe principale du plugin Suivi des Interventions
+ * Classe principale du plugin e-Interventions tracker
  *
  * @package SuiviInterventions
  * @since 1.0.0

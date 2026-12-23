@@ -38,8 +38,8 @@ class SUIVDEIN_Client_Management {
     public function add_management_page() {
         $this->hook_suffix = (string) add_submenu_page(
             'edit.php?post_type=' . SUIVDEIN_POST_TYPE,
-            __('Gestion des Clients', 'suivi-des-interventions'),
-            __('Clients & Projets', 'suivi-des-interventions'),
+            __('Client Management', 'e-interventions-tracker'),
+            __('Clients & Projects', 'e-interventions-tracker'),
             'manage_options',
             self::PAGE_SLUG,
             array($this, 'render_management_page')
@@ -82,7 +82,7 @@ class SUIVDEIN_Client_Management {
             true
         );
 
-        wp_set_script_translations('suivdein-client-management', 'suivi-des-interventions', SUIVDEIN_PLUGIN_DIR . 'languages');
+        wp_set_script_translations('suivdein-client-management', 'e-interventions-tracker');
 
         wp_localize_script(
             'suivdein-client-management',
@@ -91,9 +91,9 @@ class SUIVDEIN_Client_Management {
                 'ajaxurl' => admin_url('admin-ajax.php'),
                 'nonce'   => wp_create_nonce('suivdein_client_management'),
                 'strings' => array(
-                    'confirm_delete' => __('Êtes-vous sûr de vouloir supprimer cette liaison ?', 'suivi-des-interventions'),
-                    'success_update' => __('Liaisons mises à jour avec succès', 'suivi-des-interventions'),
-                    'error_update'   => __('Erreur lors de la mise à jour', 'suivi-des-interventions'),
+                    'confirm_delete' => __('Are you sure you want to delete this link?', 'e-interventions-tracker'),
+                    'success_update' => __('Links successfully updated', 'e-interventions-tracker'),
+                    'error_update'   => __('Error during update', 'e-interventions-tracker'),
                 ),
             )
         );
@@ -110,7 +110,7 @@ class SUIVDEIN_Client_Management {
         check_admin_referer('suivdein_bulk_assign', 'suivdein_bulk_nonce');
 
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('Permissions insuffisantes.', 'suivi-des-interventions'), '', array('response' => 403));
+            wp_die(esc_html__('Insufficient permissions.', 'e-interventions-tracker'), '', array('response' => 403));
         }
 
         $project_id = isset($_POST['suivdein_bulk_project']) ? absint(wp_unslash($_POST['suivdein_bulk_project'])) : 0;
@@ -165,11 +165,11 @@ class SUIVDEIN_Client_Management {
         // phpcs:enable
 
         if ('missing' === $notice) {
-            echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__('Veuillez sélectionner un projet et au moins un client.', 'suivi-des-interventions') . '</p></div>';
+            echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__('Please select a project and at least one client.', 'e-interventions-tracker') . '</p></div>';
         } elseif ('assigned' === $notice) {
             echo '<div class="notice notice-success is-dismissible"><p>';
             /* translators: %d: number of clients */
-            echo esc_html(sprintf(_n('Projet assigné à %d client avec succès.', 'Projet assigné à %d clients avec succès.', $count, 'suivi-des-interventions'), $count));
+            echo esc_html(sprintf(_n('Project assigned to %d client successfully.', 'Project assigned to %d clients successfully.', $count, 'e-interventions-tracker'), $count));
             echo '</p></div>';
         }
     }
@@ -179,7 +179,7 @@ class SUIVDEIN_Client_Management {
      */
     public function render_management_page() {
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('Permissions insuffisantes.', 'suivi-des-interventions'));
+            wp_die(esc_html__('Insufficient permissions.', 'e-interventions-tracker'));
         }
 
         $all_clients        = get_users(array('role' => SUIVDEIN_CLIENT_ROLE));
@@ -188,33 +188,33 @@ class SUIVDEIN_Client_Management {
         $unassigned_clients = $this->get_unassigned_clients($all_clients);
         ?>
         <div class="wrap">
-            <h1><?php esc_html_e('Gestion des Clients et Projets', 'suivi-des-interventions'); ?></h1>
+            <h1><?php esc_html_e('Customer and Project Management', 'e-interventions-tracker'); ?></h1>
 
             <div class="si-stats-cards">
                 <div class="stats-card">
                     <h3><?php echo esc_html(number_format_i18n(count($clients))); ?></h3>
-                    <p><?php esc_html_e('Clients avec projets', 'suivi-des-interventions'); ?></p>
+                    <p><?php esc_html_e('Clients with projects', 'e-interventions-tracker'); ?></p>
                 </div>
                 <div class="stats-card">
                     <h3><?php echo esc_html(number_format_i18n(count($projects))); ?></h3>
-                    <p><?php esc_html_e('Projets total', 'suivi-des-interventions'); ?></p>
+                    <p><?php esc_html_e('Total projects', 'e-interventions-tracker'); ?></p>
                 </div>
                 <div class="stats-card">
                     <h3><?php echo esc_html(number_format_i18n(count($unassigned_clients))); ?></h3>
-                    <p><?php esc_html_e('Clients sans projet', 'suivi-des-interventions'); ?></p>
+                    <p><?php esc_html_e('Clients without a project', 'e-interventions-tracker'); ?></p>
                 </div>
             </div>
 
             <?php if (!empty($unassigned_clients)) : ?>
             <div class="si-unassigned-section">
-                <h2><?php esc_html_e('⚠ Clients sans projets assignés', 'suivi-des-interventions'); ?></h2>
+                <h2><?php esc_html_e('⚠ Clients without assigned projects', 'e-interventions-tracker'); ?></h2>
                 <div class="unassigned-clients">
                     <?php foreach ($unassigned_clients as $client) : ?>
                         <div class="unassigned-client">
                             <strong><?php echo esc_html($client->display_name); ?></strong>
                             <span>(<?php echo esc_html($client->user_email); ?>)</span>
                             <a href="<?php echo esc_url(get_edit_user_link($client->ID)); ?>" class="button button-small">
-                                <?php esc_html_e('Assigner des projets', 'suivi-des-interventions'); ?>
+                                <?php esc_html_e('Assign projects', 'e-interventions-tracker'); ?>
                             </a>
                         </div>
                     <?php endforeach; ?>
@@ -222,7 +222,7 @@ class SUIVDEIN_Client_Management {
             </div>
             <?php endif; ?>
 
-            <h2><?php esc_html_e('Liaisons Client ↔ Projet existantes', 'suivi-des-interventions'); ?></h2>
+            <h2><?php esc_html_e('Existing client ↔ project links', 'e-interventions-tracker'); ?></h2>
 
             <div class="si-client-projects-grid">
                 <?php foreach ($clients as $client_data) : ?>
@@ -233,13 +233,13 @@ class SUIVDEIN_Client_Management {
                             <span class="client-email"><?php echo esc_html($suivdein_client->user_email); ?></span>
                             <div class="client-actions">
                                 <a href="<?php echo esc_url(get_edit_user_link($suivdein_client->ID)); ?>" class="button button-small">
-                                    <?php esc_html_e('Modifier', 'suivi-des-interventions'); ?>
+                                    <?php esc_html_e('Edit', 'e-interventions-tracker'); ?>
                                 </a>
                             </div>
                         </div>
 
                         <div class="client-projects">
-                            <h4><?php esc_html_e('Projets assignés:', 'suivi-des-interventions'); ?></h4>
+                            <h4><?php esc_html_e('Assigned projects:', 'e-interventions-tracker'); ?></h4>
                             <?php if (!empty($client_data['projects'])) : ?>
                                 <ul class="project-list">
                                     <?php foreach ($client_data['projects'] as $project) : ?>
@@ -260,18 +260,18 @@ class SUIVDEIN_Client_Management {
                                     <?php endforeach; ?>
                                 </ul>
                             <?php else : ?>
-                                <p class="no-projects"><?php esc_html_e('Aucun projet assigné', 'suivi-des-interventions'); ?></p>
+                                <p class="no-projects"><?php esc_html_e('No projects assigned', 'e-interventions-tracker'); ?></p>
                             <?php endif; ?>
 
                             <?php $suivdein_stats = SUIVDEIN_Client_Restrictions::get_client_stats($suivdein_client->ID); ?>
                             <div class="client-stats">
                                 <div class="stat-item">
                                     <span class="stat-number"><?php echo esc_html(number_format_i18n($suivdein_stats['total_interventions'])); ?></span>
-                                    <span class="stat-label"><?php esc_html_e('Interventions visibles', 'suivi-des-interventions'); ?></span>
+                                    <span class="stat-label"><?php esc_html_e('Visible interventions', 'e-interventions-tracker'); ?></span>
                                 </div>
                                 <div class="stat-item">
                                     <span class="stat-number"><?php echo esc_html(number_format_i18n($suivdein_stats['interventions_terminees'])); ?></span>
-                                    <span class="stat-label"><?php esc_html_e('Terminées', 'suivi-des-interventions'); ?></span>
+                                    <span class="stat-label"><?php esc_html_e('Finished', 'e-interventions-tracker'); ?></span>
                                 </div>
                             </div>
                         </div>
@@ -280,17 +280,17 @@ class SUIVDEIN_Client_Management {
             </div>
 
             <div class="si-bulk-assignment">
-                <h2><?php esc_html_e('Assignation rapide', 'suivi-des-interventions'); ?></h2>
+                <h2><?php esc_html_e('Quick assignment', 'e-interventions-tracker'); ?></h2>
                 <form method="post" id="bulk-assignment-form">
                     <?php wp_nonce_field('suivdein_bulk_assign', 'suivdein_bulk_nonce'); ?>
                     <input type="hidden" name="suivdein_action" value="bulk_assign">
 
                     <table class="form-table" role="presentation">
                         <tr>
-                            <th scope="row"><label for="bulk_project"><?php esc_html_e('Sélectionner un projet', 'suivi-des-interventions'); ?></label></th>
+                            <th scope="row"><label for="bulk_project"><?php esc_html_e('Select a project', 'e-interventions-tracker'); ?></label></th>
                             <td>
                                 <select name="suivdein_bulk_project" id="bulk_project" required>
-                                    <option value=""><?php esc_html_e('-- Choisir un projet --', 'suivi-des-interventions'); ?></option>
+                                    <option value=""><?php esc_html_e('-- Choose a project --', 'e-interventions-tracker'); ?></option>
                                     <?php foreach ($projects as $project) : ?>
                                         <option value="<?php echo esc_attr($project->term_id); ?>"><?php echo esc_html($project->name); ?></option>
                                     <?php endforeach; ?>
@@ -298,7 +298,7 @@ class SUIVDEIN_Client_Management {
                             </td>
                         </tr>
                         <tr>
-                            <th scope="row"><?php esc_html_e('Sélectionner des clients', 'suivi-des-interventions'); ?></th>
+                            <th scope="row"><?php esc_html_e('Select clients', 'e-interventions-tracker'); ?></th>
                             <td>
                                 <div class="client-checkboxes">
                                     <?php foreach ($all_clients as $client) : ?>
@@ -308,12 +308,12 @@ class SUIVDEIN_Client_Management {
                                         </label>
                                     <?php endforeach; ?>
                                 </div>
-                                <p class="description"><?php esc_html_e('Le projet sera ajouté aux clients sélectionnés (sans supprimer leurs projets existants)', 'suivi-des-interventions'); ?></p>
+                                <p class="description"><?php esc_html_e('The project will be added to selected clients (without deleting their existing projects).', 'e-interventions-tracker'); ?></p>
                             </td>
                         </tr>
                     </table>
 
-                    <?php submit_button(__('Assigner le projet aux clients sélectionnés', 'suivi-des-interventions'), 'primary', 'submit', false); ?>
+                    <?php submit_button(__('Assign the project to selected customers', 'e-interventions-tracker'), 'primary', 'submit', false); ?>
                 </form>
             </div>
         </div>
@@ -383,11 +383,11 @@ class SUIVDEIN_Client_Management {
      */
     public function ajax_update_client_projects() {
         if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'suivdein_client_management')) {
-            wp_send_json_error(array('message' => __('Erreur de sécurité.', 'suivi-des-interventions')), 403);
+            wp_send_json_error(array('message' => __('Security error.', 'e-interventions-tracker')), 403);
         }
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(array('message' => __('Permissions insuffisantes.', 'suivi-des-interventions')), 403);
+            wp_send_json_error(array('message' => __('Insufficient permissions.', 'e-interventions-tracker')), 403);
         }
 
         $client_id   = isset($_POST['client_id']) ? absint(wp_unslash($_POST['client_id'])) : 0;
@@ -396,11 +396,11 @@ class SUIVDEIN_Client_Management {
             : array();
 
         if (!$client_id || !SUIVDEIN_User_Roles::is_client($client_id)) {
-            wp_send_json_error(array('message' => __('Client invalide.', 'suivi-des-interventions')), 400);
+            wp_send_json_error(array('message' => __('Invalid client.', 'e-interventions-tracker')), 400);
         }
 
         update_user_meta($client_id, SUIVDEIN_User_Roles::META_PROJETS, $project_ids);
 
-        wp_send_json_success(array('message' => __('Projets mis à jour avec succès', 'suivi-des-interventions')));
+        wp_send_json_success(array('message' => __('Projects successfully updated', 'e-interventions-tracker')));
     }
 }

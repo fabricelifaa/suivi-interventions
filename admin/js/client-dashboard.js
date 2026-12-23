@@ -125,7 +125,7 @@
 
         if (dateFrom && dateTo && dateFrom > dateTo) {
           alert(
-            __("La date de début doit être antérieure ou égale à la date de fin.", 'suivi-des-interventions')
+            __('The start date must be before or equal to the end date.', 'e-interventions-tracker')
           );
           $(this).val("");
         }
@@ -137,7 +137,7 @@
 
         if (dateFrom && dateTo && dateFrom > dateTo) {
           alert(
-            __("La date de fin doit être postérieure ou égale à la date de début.", 'suivi-des-interventions')
+            __('The end date must be after or equal to the start date.', 'e-interventions-tracker')
           );
           $(this).val("");
         }

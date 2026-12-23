@@ -38,17 +38,17 @@ class SUIVDEIN_Taxonomies {
         }
 
         $labels = array(
-            'name'              => __('Projets', 'suivi-des-interventions'),
-            'singular_name'     => __('Projet', 'suivi-des-interventions'),
-            'search_items'      => __('Rechercher des projets', 'suivi-des-interventions'),
-            'all_items'         => __('Tous les projets', 'suivi-des-interventions'),
-            'parent_item'       => __('Projet parent', 'suivi-des-interventions'),
-            'parent_item_colon' => __('Projet parent :', 'suivi-des-interventions'),
-            'edit_item'         => __('Modifier le projet', 'suivi-des-interventions'),
-            'update_item'       => __('Mettre à jour le projet', 'suivi-des-interventions'),
-            'add_new_item'      => __('Ajouter un nouveau projet', 'suivi-des-interventions'),
-            'new_item_name'     => __('Nouveau nom de projet', 'suivi-des-interventions'),
-            'menu_name'         => __('Projets', 'suivi-des-interventions'),
+            'name'              => __('Projects', 'e-interventions-tracker'),
+            'singular_name'     => __('Project', 'e-interventions-tracker'),
+            'search_items'      => __('Search for projects', 'e-interventions-tracker'),
+            'all_items'         => __('All projects', 'e-interventions-tracker'),
+            'parent_item'       => __('Parent project', 'e-interventions-tracker'),
+            'parent_item_colon' => __('Parent project:', 'e-interventions-tracker'),
+            'edit_item'         => __('Edit the project', 'e-interventions-tracker'),
+            'update_item'       => __('Update the project', 'e-interventions-tracker'),
+            'add_new_item'      => __('Add a new project', 'e-interventions-tracker'),
+            'new_item_name'     => __('New project name', 'e-interventions-tracker'),
+            'menu_name'         => __('Projects', 'e-interventions-tracker'),
         );
 
         register_taxonomy(

@@ -35,20 +35,20 @@ class SUIVDEIN_Post_Types {
         }
 
         $labels = array(
-            'name'               => __('Interventions', 'suivi-des-interventions'),
-            'singular_name'      => __('Intervention', 'suivi-des-interventions'),
-            'menu_name'          => __('Interventions', 'suivi-des-interventions'),
-            'name_admin_bar'     => __('Intervention', 'suivi-des-interventions'),
-            'add_new'            => __('Ajouter une intervention', 'suivi-des-interventions'),
-            'add_new_item'       => __('Ajouter une nouvelle intervention', 'suivi-des-interventions'),
-            'new_item'           => __('Nouvelle intervention', 'suivi-des-interventions'),
-            'edit_item'          => __('Modifier l\'intervention', 'suivi-des-interventions'),
-            'view_item'          => __('Voir l\'intervention', 'suivi-des-interventions'),
-            'all_items'          => __('Toutes les interventions', 'suivi-des-interventions'),
-            'search_items'       => __('Rechercher des interventions', 'suivi-des-interventions'),
-            'parent_item_colon'  => __('Intervention parent :', 'suivi-des-interventions'),
-            'not_found'          => __('Aucune intervention trouvée.', 'suivi-des-interventions'),
-            'not_found_in_trash' => __('Aucune intervention trouvée dans la corbeille.', 'suivi-des-interventions'),
+            'name'               => __('Interventions', 'e-interventions-tracker'),
+            'singular_name'      => __('Intervention', 'e-interventions-tracker'),
+            'menu_name'          => __('Interventions', 'e-interventions-tracker'),
+            'name_admin_bar'     => __('Intervention', 'e-interventions-tracker'),
+            'add_new'            => __('Add an intervention', 'e-interventions-tracker'),
+            'add_new_item'       => __('Add a new intervention', 'e-interventions-tracker'),
+            'new_item'           => __('New intervention', 'e-interventions-tracker'),
+            'edit_item'          => __('Edit the intervention', 'e-interventions-tracker'),
+            'view_item'          => __('View the intervention', 'e-interventions-tracker'),
+            'all_items'          => __('All interventions', 'e-interventions-tracker'),
+            'search_items'       => __('Find interventions', 'e-interventions-tracker'),
+            'parent_item_colon'  => __('Parent intervention:', 'e-interventions-tracker'),
+            'not_found'          => __('No interventions found.', 'e-interventions-tracker'),
+            'not_found_in_trash' => __('No interventions found in the trash.', 'e-interventions-tracker'),
         );
 
         register_post_type(
@@ -66,7 +66,6 @@ class SUIVDEIN_Post_Types {
                 'map_meta_cap'       => true,
                 'has_archive'        => false,
                 'hierarchical'       => false,
-                'menu_position'      => 20,
                 'menu_icon'          => suivdein_get_menu_icon(),
                 'supports'           => array('title', 'editor'),
                 'show_in_rest'       => false,
@@ -80,7 +79,7 @@ class SUIVDEIN_Post_Types {
     public function add_meta_boxes() {
         add_meta_box(
             'suivdein_intervention_details',
-            __('Détails de l\'intervention', 'suivi-des-interventions'),
+            __('Details of the intervention', 'e-interventions-tracker'),
             array($this, 'render_meta_box'),
             SUIVDEIN_POST_TYPE,
             'normal',

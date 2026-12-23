@@ -1,0 +1,662 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: e-Interventions tracker 1.3.1\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Domain: e-interventions-tracker\n"
+
+#: includes/class-admin.php:42 admin/partials/intervention-meta-box.php:29
+msgid "Date of intervention"
+msgstr "Date d'intervention"
+
+#: includes/class-admin.php:43 includes/class-taxonomies.php:42
+msgid "Project"
+msgstr "Projet"
+
+#: includes/class-admin.php:44
+msgid "Quota Progression"
+msgstr "Progression Quota"
+
+#: includes/class-admin.php:45
+msgid "Status"
+msgstr "Statut"
+
+#: includes/class-admin.php:64 includes/class-client-dashboard.php:365
+msgid "Not defined"
+msgstr "Non définie"
+
+#: includes/class-admin.php:74
+msgid "No quota"
+msgstr "Pas de quota"
+
+#: includes/class-admin.php:80 includes/class-admin.php:145 includes/class-client-dashboard.php:218 includes/class-client-dashboard.php:261 includes/class-client-management.php:274 admin/partials/client-projet-fields.php:178
+msgid "Finished"
+msgstr "Terminée"
+
+#: includes/class-admin.php:82 includes/class-admin.php:146 includes/class-client-dashboard.php:128 includes/class-client-dashboard.php:219 includes/class-client-dashboard.php:263
+msgid "In progress"
+msgstr "En cours"
+
+#: includes/class-admin.php:105
+#, php-format
+msgid "%1$d/%2$d remaining (%3$.1f%% used)"
+msgstr "%1$d/%2$d restant (%3$.1f%%)"
+
+#: includes/class-admin.php:140 includes/class-client-dashboard.php:224
+msgid "Start date"
+msgstr "Date de début"
+
+#: includes/class-admin.php:141 includes/class-client-dashboard.php:226
+msgid "End date"
+msgstr "Date de fin"
+
+#: includes/class-admin.php:144 includes/class-client-dashboard.php:217
+msgid "All statuses"
+msgstr "Tous les statuts"
+
+#: includes/class-admin.php:155 includes/class-client-dashboard.php:210 includes/class-taxonomies.php:44 admin/js/client-management.js:177
+msgid "All projects"
+msgstr "Tous les projets"
+
+#: includes/class-admin.php:317
+msgid "The date of intervention is required."
+msgstr "La date d'intervention est requise."
+
+#: includes/class-admin.php:318
+msgid "This intervention will be counted in the quota"
+msgstr "Cette intervention sera comptabilisée dans le quota"
+
+#: includes/class-admin.php:319
+msgid "This intervention will not be counted in the quota yet"
+msgstr "Cette intervention ne sera pas encore comptabilisée dans le quota"
+
+#: includes/class-admin.php:320
+msgid "This intervention is scheduled for the future."
+msgstr "Cette intervention est planifiée pour le futur."
+
+#: includes/class-admin.php:321
+msgid "No projects have been selected. The client will not be able to see any interventions. Do you want to continue?"
+msgstr "Aucun projet n'est sélectionné. Le client ne pourra voir aucune intervention. Voulez-vous continuer ?"
+
+#: includes/class-client-dashboard.php:35 includes/class-client-dashboard.php:36 includes/class-client-dashboard.php:89
+msgid "My Interventions"
+msgstr "Mes Interventions"
+
+#: includes/class-client-dashboard.php:78
+msgid "Access denied."
+msgstr "Accès refusé."
+
+#: includes/class-client-dashboard.php:96
+#, php-format
+msgid "Hello, %s"
+msgstr "Bonjour, %s"
+
+#: includes/class-client-dashboard.php:99
+msgid "Welcome to your dashboard. You can view all the actions taken on your projects."
+msgstr "Bienvenue sur votre tableau de bord. Vous pouvez consulter toutes les interventions réalisées sur vos projets."
+
+#: includes/class-client-dashboard.php:102
+msgid "e-Interventions tracker"
+msgstr "e-Interventions tracker"
+
+#: includes/class-client-dashboard.php:103
+msgid "Viewer Mode"
+msgstr "Mode Consultation"
+
+#: includes/class-client-dashboard.php:112
+msgid "Project(s)"
+msgstr "Projet(s)"
+
+#: includes/class-client-dashboard.php:120
+msgid "Interventions completed"
+msgstr "Interventions terminées"
+
+#: includes/class-client-dashboard.php:136
+msgid "Total interventions"
+msgstr "Total interventions"
+
+#: includes/class-client-dashboard.php:143
+msgid "Your Projects"
+msgstr "Vos Projets"
+
+#: includes/class-client-dashboard.php:153
+#, php-format
+msgid "%1$d/%2$d"
+msgstr "%1$d/%2$d"
+
+#: includes/class-client-dashboard.php:171
+#, php-format
+msgid "%1$d remaining interventions (%2$.1f%% used)"
+msgstr "%1$d interventions restantes (%2$.1f%% utilisé)"
+
+#: includes/class-client-dashboard.php:182
+#, php-format
+msgid "Expires on: %1$s"
+msgstr "Expire le : %1$s"
+
+#: includes/class-client-dashboard.php:190 admin/partials/client-projet-fields.php:126
+msgid "Visit the website"
+msgstr "Voir le site"
+
+#: includes/class-client-dashboard.php:201 includes/class-client-management.php:263
+msgid "No projects assigned"
+msgstr "Aucun projet assigné"
+
+#: includes/class-client-dashboard.php:202
+msgid "No projects have been assigned to you at this time. Please contact the administrator."
+msgstr "Aucun projet ne vous a été assigné pour le moment. Veuillez contacter l'administrateur."
+
+#: includes/class-client-dashboard.php:229
+msgid "Today"
+msgstr "Aujourd'hui"
+
+#: includes/class-client-dashboard.php:230
+msgid "This week"
+msgstr "Cette semaine"
+
+#: includes/class-client-dashboard.php:231
+msgid "This month"
+msgstr "Ce mois"
+
+#: includes/class-client-dashboard.php:232
+msgid "This year"
+msgstr "Cette année"
+
+#: includes/class-client-dashboard.php:236
+msgid "Search..."
+msgstr "Rechercher..."
+
+#: includes/class-client-dashboard.php:240 admin/js/admin-script.js:308 admin/js/client-management.js:179
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#: includes/class-client-dashboard.php:246
+msgid "List of interventions"
+msgstr "Liste des interventions"
+
+#: includes/class-client-dashboard.php:270
+msgid "Date:"
+msgstr "Date :"
+
+#: includes/class-client-dashboard.php:276 admin/js/client-management.js:141
+msgid "Project:"
+msgstr "Projet :"
+
+#: includes/class-client-dashboard.php:289
+msgid "Description:"
+msgstr "Description :"
+
+#: includes/class-client-dashboard.php:298
+#, php-format
+msgid "Created on %1$s"
+msgstr "Créée le %1$s"
+
+#: includes/class-client-dashboard.php:307
+msgid "No interventions match your search criteria."
+msgstr "Aucune intervention ne correspond à vos critères de recherche."
+
+#: includes/class-client-dashboard.php:313
+msgid "No interventions"
+msgstr "Aucune intervention"
+
+#: includes/class-client-dashboard.php:314
+msgid "No interventions have been created for your projects yet."
+msgstr "Aucune intervention n'a encore été créée pour vos projets."
+
+#: includes/class-client-dashboard.php:368
+msgid "No project"
+msgstr "Sans projet"
+
+#: includes/class-client-management.php:41
+msgid "Client Management"
+msgstr "Gestion des Clients"
+
+#: includes/class-client-management.php:42
+msgid "Clients & Projects"
+msgstr "Clients & Projets"
+
+#: includes/class-client-management.php:94
+msgid "Are you sure you want to delete this link?"
+msgstr "Êtes-vous sûr de vouloir supprimer cette liaison ?"
+
+#: includes/class-client-management.php:95
+msgid "Links successfully updated"
+msgstr "Liaisons mises à jour avec succès"
+
+#: includes/class-client-management.php:96
+msgid "Error during update"
+msgstr "Erreur lors de la mise à jour"
+
+#: includes/class-client-management.php:113 includes/class-client-management.php:182 includes/class-client-management.php:390
+msgid "Insufficient permissions."
+msgstr "Permissions insuffisantes."
+
+#: includes/class-client-management.php:168
+msgid "Please select a project and at least one client."
+msgstr "Veuillez sélectionner un projet et au moins un client."
+
+#: includes/class-client-management.php:172
+#, php-format
+msgid "Project assigned to %d client successfully."
+msgid_plural "Project assigned to %d clients successfully."
+msgstr[0] "Projet assigné à %d client avec succès."
+msgstr[1] "Projet assigné à %d clients avec succès."
+
+#: includes/class-client-management.php:191
+msgid "Customer and Project Management"
+msgstr "Gestion des Clients et Projets"
+
+#: includes/class-client-management.php:196
+msgid "Clients with projects"
+msgstr "Clients avec projets"
+
+#: includes/class-client-management.php:200
+msgid "Total projects"
+msgstr "Projets total"
+
+#: includes/class-client-management.php:204
+msgid "Clients without a project"
+msgstr "Clients sans projet"
+
+#: includes/class-client-management.php:210
+msgid "⚠ Clients without assigned projects"
+msgstr "⚠ Clients sans projets assignés"
+
+#: includes/class-client-management.php:217
+msgid "Assign projects"
+msgstr "Assigner des projets"
+
+#: includes/class-client-management.php:225
+msgid "Existing client ↔ project links"
+msgstr "Liaisons Client ↔ Projet existantes"
+
+#: includes/class-client-management.php:236
+msgid "Edit"
+msgstr "Modifier"
+
+#: includes/class-client-management.php:242
+msgid "Assigned projects:"
+msgstr "Projets assignés:"
+
+#: includes/class-client-management.php:270
+msgid "Visible interventions"
+msgstr "Interventions visibles"
+
+#: includes/class-client-management.php:283
+msgid "Quick assignment"
+msgstr "Assignation rapide"
+
+#: includes/class-client-management.php:290
+msgid "Select a project"
+msgstr "Sélectionner un projet"
+
+#: includes/class-client-management.php:293
+msgid "-- Choose a project --"
+msgstr "-- Choisir un projet --"
+
+#: includes/class-client-management.php:301
+msgid "Select clients"
+msgstr "Sélectionner des clients"
+
+#: includes/class-client-management.php:311
+msgid "The project will be added to selected clients (without deleting their existing projects)."
+msgstr "Le projet sera ajouté aux clients sélectionnés (sans supprimer leurs projets existants)"
+
+#: includes/class-client-management.php:316
+msgid "Assign the project to selected customers"
+msgstr "Assigner le projet aux clients sélectionnés"
+
+#: includes/class-client-management.php:386
+msgid "Security error."
+msgstr "Erreur de sécurité."
+
+#: includes/class-client-management.php:399
+msgid "Invalid client."
+msgstr "Client invalide."
+
+#: includes/class-client-management.php:404
+msgid "Projects successfully updated"
+msgstr "Projets mis à jour avec succès"
+
+#: includes/class-post-types.php:38 includes/class-post-types.php:40
+msgid "Interventions"
+msgstr "Interventions"
+
+#: includes/class-post-types.php:39 includes/class-post-types.php:41
+msgid "Intervention"
+msgstr "Intervention"
+
+#: includes/class-post-types.php:42
+msgid "Add an intervention"
+msgstr "Ajouter une intervention"
+
+#: includes/class-post-types.php:43
+msgid "Add a new intervention"
+msgstr "Ajouter une nouvelle intervention"
+
+#: includes/class-post-types.php:44
+msgid "New intervention"
+msgstr "Nouvelle intervention"
+
+#: includes/class-post-types.php:45
+msgid "Edit the intervention"
+msgstr "Modifier l'intervention"
+
+#: includes/class-post-types.php:46
+msgid "View the intervention"
+msgstr "Voir l'intervention"
+
+#: includes/class-post-types.php:47
+msgid "All interventions"
+msgstr "Toutes les interventions"
+
+#: includes/class-post-types.php:48
+msgid "Find interventions"
+msgstr "Rechercher des interventions"
+
+#: includes/class-post-types.php:49
+msgid "Parent intervention:"
+msgstr "Intervention parent :"
+
+#: includes/class-post-types.php:50
+msgid "No interventions found."
+msgstr "Aucune intervention trouvée."
+
+#: includes/class-post-types.php:51
+msgid "No interventions found in the trash."
+msgstr "Aucune intervention trouvée dans la corbeille."
+
+#: includes/class-post-types.php:83
+msgid "Details of the intervention"
+msgstr "Détails de l'intervention"
+
+#: includes/class-taxonomies.php:41 includes/class-taxonomies.php:51 admin/partials/client-projet-fields.php:60
+msgid "Projects"
+msgstr "Projets"
+
+#: includes/class-taxonomies.php:43
+msgid "Search for projects"
+msgstr "Rechercher des projets"
+
+#: includes/class-taxonomies.php:45
+msgid "Parent project"
+msgstr "Projet parent"
+
+#: includes/class-taxonomies.php:46
+msgid "Parent project:"
+msgstr "Projet parent :"
+
+#: includes/class-taxonomies.php:47
+msgid "Edit the project"
+msgstr "Modifier le projet"
+
+#: includes/class-taxonomies.php:48
+msgid "Update the project"
+msgstr "Mettre à jour le projet"
+
+#: includes/class-taxonomies.php:49
+msgid "Add a new project"
+msgstr "Ajouter un nouveau projet"
+
+#: includes/class-taxonomies.php:50
+msgid "New project name"
+msgstr "Nouveau nom de projet"
+
+#: includes/class-user-roles.php:38
+msgid "Client"
+msgstr "Client"
+
+#: admin/partials/client-projet-fields.php:19 admin/partials/projet-fields.php:60 admin/partials/projet-fields.php:122
+msgid "Customer Info"
+msgstr "Informations Client"
+
+#: admin/partials/client-projet-fields.php:24
+msgid "Company/Organization"
+msgstr "Société/Organisation"
+
+#: admin/partials/client-projet-fields.php:34
+msgid "Name of the client's company or organization."
+msgstr "Nom de la société ou organisation du client."
+
+#: admin/partials/client-projet-fields.php:40
+msgid "Contact phone number"
+msgstr "Téléphone de contact"
+
+#: admin/partials/client-projet-fields.php:50
+msgid "Client's contact phone number."
+msgstr "Numéro de téléphone de contact du client."
+
+#: admin/partials/client-projet-fields.php:55
+msgid "Authorized projects"
+msgstr "Projets autorisés"
+
+#: admin/partials/client-projet-fields.php:89
+#, php-format
+msgid "Quota: %1$d interventions | Used: %2$d (%3$.1f%%)"
+msgstr "Quota: %1$d interventions | Utilisé: %2$d (%3$.1f%%)"
+
+#: admin/partials/client-projet-fields.php:116
+msgid "Expiration:"
+msgstr "Expiration:"
+
+#: admin/partials/client-projet-fields.php:137
+msgid "Select the projects that this client can see. The client will only be able to view the interventions related to these projects."
+msgstr "Sélectionnez les projets que ce client peut voir. Le client ne pourra consulter que les interventions liées à ces projets."
+
+#: admin/partials/client-projet-fields.php:142
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+#: admin/partials/client-projet-fields.php:145
+msgid "Deselect all"
+msgstr "Tout désélectionner"
+
+#: admin/partials/client-projet-fields.php:151
+msgid "No projects available."
+msgstr "Aucun projet disponible."
+
+#: admin/partials/client-projet-fields.php:153
+msgid "Create projects first"
+msgstr "Créez d'abord des projets"
+
+#: admin/partials/client-projet-fields.php:162
+msgid "Access summary"
+msgstr "Résumé des accès"
+
+#: admin/partials/client-projet-fields.php:170
+msgid "Authorized project(s)"
+msgstr "Projet(s) autorisé(s)"
+
+#: admin/partials/client-projet-fields.php:174
+msgid "Visible intervention(s)"
+msgstr "Intervention(s) visible(s)"
+
+#: admin/partials/intervention-meta-box.php:30
+msgid "(required)"
+msgstr "(requis)"
+
+#: admin/partials/intervention-meta-box.php:43
+msgid "Date on which the intervention was or will be performed."
+msgstr "Date à laquelle l'intervention a été ou sera réalisée."
+
+#: admin/partials/intervention-meta-box.php:50 admin/partials/intervention-meta-box.php:55
+msgid "Status of the intervention"
+msgstr "Statut de l'intervention"
+
+#: admin/partials/intervention-meta-box.php:65
+msgid "Intervention completed"
+msgstr "Intervention terminée"
+
+#: admin/partials/intervention-meta-box.php:68
+msgid "Check this box if the intervention is complete. This will count toward the project quota."
+msgstr "Cochez cette case si l'intervention est terminée. Cela comptera dans le quota du projet."
+
+#: admin/partials/intervention-meta-box.php:77
+msgid "Detailed description"
+msgstr "Description détaillée"
+
+#: admin/partials/intervention-meta-box.php:95
+msgid "Detailed description of the intervention (optional)."
+msgstr "Description détaillée de l'intervention (optionnel)."
+
+#: admin/partials/projet-fields.php:30 admin/partials/projet-fields.php:104
+msgid "Intervention quota"
+msgstr "Quota d'interventions"
+
+#: admin/partials/projet-fields.php:34 admin/partials/projet-fields.php:106
+msgid "Maximum number of interventions allowed for this project."
+msgstr "Nombre maximum d'interventions autorisées pour ce projet."
+
+#: admin/partials/projet-fields.php:40 admin/partials/projet-fields.php:110
+msgid "Quota expiration date"
+msgstr "Date d'expiration du quota"
+
+#: admin/partials/projet-fields.php:44 admin/partials/projet-fields.php:112
+msgid "Date from which the quota will be reset (optional)."
+msgstr "Date à partir de laquelle le quota sera réinitialisé (optionnel)."
+
+#: admin/partials/projet-fields.php:50 admin/partials/projet-fields.php:116
+msgid "Project URL"
+msgstr "URL du projet"
+
+#: admin/partials/projet-fields.php:54 admin/partials/projet-fields.php:118
+msgid "Website or project URL (optional)."
+msgstr "URL du site web ou du projet (optionnel)."
+
+#: admin/partials/projet-fields.php:64 admin/partials/projet-fields.php:124
+msgid "Customer information: contact details, special notes, etc. (optional)."
+msgstr "Informations sur le client : contact, notes spéciales, etc. (optionnel)."
+
+#: admin/partials/projet-fields.php:76
+msgid "Current progress"
+msgstr "Progression actuelle"
+
+#: admin/partials/projet-fields.php:87
+#, php-format
+msgid "%1$d interventions completed out of %2$d authorized"
+msgstr "%1$d interventions terminées sur %2$d autorisées"
+
+#: admin/partials/projet-fields.php:93
+#, php-format
+msgid "Remaining: %1$d | Percentage used: %2$.1f%%"
+msgstr "Restant : %1$d | Pourcentage utilisé : %2$.1f%%"
+
+#: admin/js/admin-script.js:139
+msgid "This quota seems very high. Are you sure?"
+msgstr "Ce quota semble très élevé. Êtes-vous sûr ?"
+
+#: admin/js/admin-script.js:181
+msgid "Details:"
+msgstr "Détails :"
+
+#: admin/js/admin-script.js:228
+msgid "The end date must be after the start date."
+msgstr "La date de fin doit être postérieure à la date de début."
+
+#: admin/js/admin-script.js:262
+#, php-format
+msgid "%d result found"
+msgid_plural "%d results found"
+msgstr[0] "%d résultat trouvé"
+msgstr[1] "%d résultats trouvés"
+
+#: admin/js/admin-script.js:288
+msgid "Please fill in all required fields."
+msgstr "Veuillez remplir tous les champs requis."
+
+#: admin/js/admin-script.js:516
+#, php-format
+msgid "Expires in %d day"
+msgid_plural "Expires in %d days"
+msgstr[0] "Expire dans %d jour"
+msgstr[1] "Expire dans %d jours"
+
+#: admin/js/admin-script.js:521
+msgid "This date is already in the past"
+msgstr "Cette date est déjà passée"
+
+#: admin/js/admin-script.js:581
+#, php-format
+msgid "Selected projects (%d):"
+msgstr "Projets sélectionnés (%d) :"
+
+#: admin/js/admin-script.js:588
+msgid "No project selected - This client will not be able to see any interventions"
+msgstr "Aucun projet sélectionné - Ce client ne pourra voir aucune intervention"
+
+#: admin/js/client-dashboard.js:128
+msgid "The start date must be before or equal to the end date."
+msgstr "La date de début doit être antérieure ou égale à la date de fin."
+
+#: admin/js/client-dashboard.js:140
+msgid "The end date must be after or equal to the start date."
+msgstr "La date de fin doit être postérieure ou égale à la date de début."
+
+#: admin/js/client-management.js:84
+msgid "Please select a project."
+msgstr "Veuillez sélectionner un projet."
+
+#: admin/js/client-management.js:91
+msgid "Please select at least one client."
+msgstr "Veuillez sélectionner au moins un client."
+
+#: admin/js/client-management.js:99
+#, php-format
+msgid "Are you sure you want to assign the project \"%1$s\" to %2$d client?"
+msgid_plural "Are you sure you want to assign the project \"%1$s\" to %2$d clients?"
+msgstr[0] "Êtes-vous sûr d'assigner le projet \"%1$s\" à %2$d client ?"
+msgstr[1] "Êtes-vous sûr d'assigner le projet \"%1$s\" à %2$d clients ?"
+
+#: admin/js/client-management.js:111
+msgid "Assigning..."
+msgstr "Assignation en cours..."
+
+#: admin/js/client-management.js:140
+msgid "Assignment preview:"
+msgstr "Aperçu de l'assignation :"
+
+#: admin/js/client-management.js:142
+#, php-format
+msgid "Clients (%d):"
+msgstr "Clients (%d) :"
+
+#: admin/js/client-management.js:164
+msgid "Hide details"
+msgstr "Masquer détails"
+
+#: admin/js/client-management.js:164
+msgid "Show details"
+msgstr "Voir détails"
+
+#: admin/js/client-management.js:175
+msgid "Search for a client..."
+msgstr "Rechercher un client..."
+
+#: admin/js/client-management.js:277
+#, php-format
+msgid "%d client displayed"
+msgid_plural "%d clients displayed"
+msgstr[0] "%d client affiché"
+msgstr[1] "%d clients affichés"
+
+#: admin/js/client-management.js:280
+#, php-format
+msgid "%1$d client displayed out of %2$d"
+msgid_plural "%1$d clients displayed out of %2$d"
+msgstr[0] "%1$d client affiché sur %2$d"
+msgstr[1] "%1$d clients affichés sur %2$d"
+
+#: admin/js/admin-script.js
+msgid "Remaining:"
+msgstr "Restant :"
+
+#: admin/js/admin-script.js
+msgid "Percentage used:"
+msgstr "Pourcentage utilisé :"
+
+#: e-interventions-tracker.php
+msgid "Professional plugin for tracking interventions, projects, quotas and client access."
+msgstr "Extension professionnelle de suivi des interventions, des projets, des quotas et des accès clients."

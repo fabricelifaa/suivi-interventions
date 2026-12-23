@@ -1,17 +1,16 @@
 <?php
 /**
- * Plugin Name:       Suivi des Interventions
+ * Plugin Name:       e-Interventions tracker
  * Plugin URI:        https://github.com/fabricelifaa/suivi-interventions
  * Description:       Professional plugin for tracking interventions, projects, quotas and client access.
- * Version:           1.3.0
+ * Version:           1.3.1
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            FAB2DEV
  * Author URI:        https://github.com/fabricelifaa
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       suivi-des-interventions
- * Domain Path:       /languages
+ * Text Domain:       e-interventions-tracker
  *
  * @package SuiviInterventions
  */
@@ -21,7 +20,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('SUIVDEIN_VERSION', '1.3.0');
+define('SUIVDEIN_VERSION', '1.3.1');
 define('SUIVDEIN_PLUGIN_FILE', __FILE__);
 define('SUIVDEIN_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('SUIVDEIN_PLUGIN_URL', plugin_dir_url(__FILE__));

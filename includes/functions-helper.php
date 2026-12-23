@@ -1,6 +1,6 @@
 <?php
 /**
- * Fonctions utilitaires pour le plugin Suivi des Interventions
+ * Fonctions utilitaires pour le plugin e-Interventions tracker
  *
  * @package SuiviInterventions
  * @since 1.0.0

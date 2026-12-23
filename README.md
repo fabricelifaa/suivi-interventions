@@ -1,6 +1,6 @@
-![Suivi des Interventions](.wordpress-org/banner-1544x500.png)
+![e-Interventions tracker](.wordpress-org/banner-1544x500.png)
 
-# Suivi des Interventions
+# e-Interventions tracker
 
 A WordPress plugin for agencies and freelancers to track the technical interventions performed on their clients' websites, manage per-project quotas and give clients a read-only dashboard.
 
@@ -14,7 +14,7 @@ A WordPress plugin for agencies and freelancers to track the technical intervent
 - **Client accounts**: a "Client" role with a read-only dashboard showing only the projects assigned to them.
 - **Admin tools**: filters by date, status and project, sortable columns, and a "Clients & Projects" page with quick assignment.
 - **Secure by design**: nonces, capability checks, sanitized input and escaped output.
-- **Translation ready**: French source strings with an English (en_US) translation, PHP and JavaScript.
+- **Translation ready**: English source strings (PHP and JavaScript), translated on translate.wordpress.org.
 
 ## Screenshots
 
@@ -29,9 +29,9 @@ A WordPress plugin for agencies and freelancers to track the technical intervent
 ## Installation
 
 1. Download the latest release from the [Releases page](https://github.com/fabricelifaa/suivi-interventions/releases).
-2. In WordPress, go to **Plugins > Add New > Upload Plugin** and upload the zip, or extract it to `wp-content/plugins/suivi-des-interventions/`.
-3. Activate **Suivi des Interventions**.
-4. Create projects in **Interventions > Projets**, create users with the **Client** role and assign them projects.
+2. In WordPress, go to **Plugins > Add New > Upload Plugin** and upload the zip, or extract it to `wp-content/plugins/e-interventions-tracker/`.
+3. Activate **e-Interventions tracker**.
+4. Create projects in **Interventions > Projects**, create users with the **Client** role and assign them projects.
 
 ## Requirements
 
@@ -44,12 +44,13 @@ The plugin uses only WordPress core APIs: no build step and no external dependen
 
 - `readme.txt` is the official WordPress.org readme (description, FAQ, changelog).
 - `.wordpress-org/` holds the WordPress.org assets (banner, icon, screenshots); upload them to the `/assets` folder of the SVN repository.
-- Files marked `export-ignore` in `.gitattributes` (this README, `.wordpress-org/`) are excluded from release archives.
+- `.translations/` holds the French (fr_FR) translation to import on translate.wordpress.org.
+- Files marked `export-ignore` in `.gitattributes` (this README, `.wordpress-org/`, `.translations/`) are excluded from release archives.
 
 Build a release zip containing only the plugin files:
 
 ```bash
-git archive --format=zip --prefix=suivi-des-interventions/ -o suivi-des-interventions.zip HEAD
+git archive --format=zip --prefix=e-interventions-tracker/ -o e-interventions-tracker.zip HEAD
 ```
 
 ## Changelog
