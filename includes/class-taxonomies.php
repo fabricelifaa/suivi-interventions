@@ -38,17 +38,17 @@ class SUIVDEIN_Taxonomies {
         }
 
         $labels = array(
-            'name'              => __('Projects', 'e-interventions-tracker'),
-            'singular_name'     => __('Project', 'e-interventions-tracker'),
-            'search_items'      => __('Search for projects', 'e-interventions-tracker'),
-            'all_items'         => __('All projects', 'e-interventions-tracker'),
-            'parent_item'       => __('Parent project', 'e-interventions-tracker'),
-            'parent_item_colon' => __('Parent project:', 'e-interventions-tracker'),
-            'edit_item'         => __('Edit the project', 'e-interventions-tracker'),
-            'update_item'       => __('Update the project', 'e-interventions-tracker'),
-            'add_new_item'      => __('Add a new project', 'e-interventions-tracker'),
-            'new_item_name'     => __('New project name', 'e-interventions-tracker'),
-            'menu_name'         => __('Projects', 'e-interventions-tracker'),
+            'name'              => __('Projects', 'fab2dev-intervention-tracker'),
+            'singular_name'     => __('Project', 'fab2dev-intervention-tracker'),
+            'search_items'      => __('Search for projects', 'fab2dev-intervention-tracker'),
+            'all_items'         => __('All projects', 'fab2dev-intervention-tracker'),
+            'parent_item'       => __('Parent project', 'fab2dev-intervention-tracker'),
+            'parent_item_colon' => __('Parent project:', 'fab2dev-intervention-tracker'),
+            'edit_item'         => __('Edit the project', 'fab2dev-intervention-tracker'),
+            'update_item'       => __('Update the project', 'fab2dev-intervention-tracker'),
+            'add_new_item'      => __('Add a new project', 'fab2dev-intervention-tracker'),
+            'new_item_name'     => __('New project name', 'fab2dev-intervention-tracker'),
+            'menu_name'         => __('Projects', 'fab2dev-intervention-tracker'),
         );
 
         register_taxonomy(

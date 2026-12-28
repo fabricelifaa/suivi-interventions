@@ -35,7 +35,7 @@ class SUIVDEIN_User_Roles {
 
         add_role(
             SUIVDEIN_CLIENT_ROLE,
-            __('Client', 'e-interventions-tracker'),
+            __('Client', 'fab2dev-intervention-tracker'),
             array('read' => true)
         );
     }

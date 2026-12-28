@@ -1,4 +1,4 @@
-=== e-Interventions tracker ===
+=== Fab2dev Intervention Tracker ===
 Contributors: fabricelifaa
 Tags: interventions, maintenance, clients, projects, tracking
 Requires at least: 6.6
@@ -12,7 +12,7 @@ Track technical interventions on your clients' websites, manage per-project quot
 
 == Description ==
 
-e-Interventions tracker helps agencies and freelancers track the technical interventions performed across multiple web projects. It provides quotas per project, client accounts and fine-grained access control.
+Fab2dev Intervention Tracker helps agencies and freelancers track the technical interventions performed across multiple web projects. It provides quotas per project, client accounts and fine-grained access control.
 
 = Intervention management =
 
@@ -42,7 +42,7 @@ e-Interventions tracker helps agencies and freelancers track the technical inter
 
 == Installation ==
 
-1. Upload the `e-interventions-tracker` folder to `/wp-content/plugins/`, or install the plugin from the WordPress plugins screen.
+1. Upload the `fab2dev-intervention-tracker` folder to `/wp-content/plugins/`, or install the plugin from the WordPress plugins screen.
 2. Activate the plugin through the "Plugins" screen.
 3. Create projects in *Interventions > Projects*.
 4. Create users with the "Client" role and assign them projects (*Users > Edit*, or *Interventions > Clients & Projects*).
@@ -76,7 +76,7 @@ Deleting the plugin from the Plugins screen removes all interventions, projects,
 == Changelog ==
 
 = 1.3.1 =
-* Renamed the plugin to "e-Interventions tracker" (formerly "Suivi des Interventions"); the text domain is now `e-interventions-tracker`.
+* Renamed the plugin to "Fab2dev Intervention Tracker" (formerly "Suivi des Interventions"); the text domain is now `fab2dev-intervention-tracker`.
 * Source strings are now in English; translations are managed on translate.wordpress.org.
 * Admin menus now use the default WordPress menu position.
 

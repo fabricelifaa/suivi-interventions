@@ -125,7 +125,7 @@
 
         if (dateFrom && dateTo && dateFrom > dateTo) {
           alert(
-            __('The start date must be before or equal to the end date.', 'e-interventions-tracker')
+            __('The start date must be before or equal to the end date.', 'fab2dev-intervention-tracker')
           );
           $(this).val("");
         }
@@ -137,7 +137,7 @@
 
         if (dateFrom && dateTo && dateFrom > dateTo) {
           alert(
-            __('The end date must be after or equal to the start date.', 'e-interventions-tracker')
+            __('The end date must be after or equal to the start date.', 'fab2dev-intervention-tracker')
           );
           $(this).val("");
         }

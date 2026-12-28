@@ -1,5 +1,5 @@
 /**
- * Scripts JavaScript pour l'administration du plugin e-Interventions tracker
+ * Scripts JavaScript pour l'administration du plugin Fab2dev Intervention Tracker
  *
  * @package SuiviInterventions
  * @since 1.0.0
@@ -136,7 +136,7 @@
           $(this).val(0);
         } else if (value > 1000) {
           $(this).after(
-            $('<p id="quota-feedback" style="color: #d63384; font-size: 12px; margin-top: 5px;"></p>').text('⚠ ' + __('This quota seems very high. Are you sure?', 'e-interventions-tracker'))
+            $('<p id="quota-feedback" style="color: #d63384; font-size: 12px; margin-top: 5px;"></p>').text('⚠ ' + __('This quota seems very high. Are you sure?', 'fab2dev-intervention-tracker'))
           );
         }
       });
@@ -180,11 +180,11 @@
         const numbers = quotaText.match(/((\d+)\/\d+)\D+([\d.,]+)\s*%/);
         const detailsHtml =
           '<div class="quota-details" style="margin-top: 8px; padding: 8px; background: #f8f9fa; border-radius: 4px; font-size: 11px; border-left: 3px solid #0073aa;">' +
-          "<strong>" + __('Details:', 'e-interventions-tracker') + "</strong><br>" +
+          "<strong>" + __('Details:', 'fab2dev-intervention-tracker') + "</strong><br>" +
           (numbers
             ? numbers[1] +
-              "<br>• " + __('Remaining:', 'e-interventions-tracker') + " " + numbers[2] +
-              "<br>• " + __('Percentage used:', 'e-interventions-tracker') + " " + numbers[3] + "%"
+              "<br>• " + __('Remaining:', 'fab2dev-intervention-tracker') + " " + numbers[2] +
+              "<br>• " + __('Percentage used:', 'fab2dev-intervention-tracker') + " " + numbers[3] + "%"
             : "") +
           "</div>";
 
@@ -228,7 +228,7 @@
 
       if (dateFrom && dateTo && new Date(dateFrom) > new Date(dateTo)) {
         $('input[name="suivdein_date_to"]').after(
-          $('<p id="date-range-error" style="color: #d63384; font-size: 12px; margin-top: 5px;"></p>').text('⚠ ' + __('The end date must be after the start date.', 'e-interventions-tracker'))
+          $('<p id="date-range-error" style="color: #d63384; font-size: 12px; margin-top: 5px;"></p>').text('⚠ ' + __('The end date must be after the start date.', 'fab2dev-intervention-tracker'))
         );
       }
     },
@@ -262,7 +262,7 @@
         $('<span id="search-results-count" style="margin-left: 10px; color: #666;"></span>').text(
           "(" +
             /* translators: %d: number of results */
-            sprintf(_n('%d result found', '%d results found', visibleRows, 'e-interventions-tracker'), visibleRows) +
+            sprintf(_n('%d result found', '%d results found', visibleRows, 'fab2dev-intervention-tracker'), visibleRows) +
             ")"
         )
       );
@@ -288,7 +288,7 @@
       if (!isValid) {
         e.preventDefault();
         SuiviInterventions.showNotification(
-          __('Please fill in all required fields.', 'e-interventions-tracker'),
+          __('Please fill in all required fields.', 'fab2dev-intervention-tracker'),
           "error"
         );
         return false;
@@ -308,7 +308,7 @@
       if ($(".reset-filters-btn").length) return;
 
       const resetButton =
-        $('<button type="button" class="button reset-filters-btn" style="margin-left: 5px;"></button>').text(__('Reset', 'e-interventions-tracker'));
+        $('<button type="button" class="button reset-filters-btn" style="margin-left: 5px;"></button>').text(__('Reset', 'fab2dev-intervention-tracker'));
       // Uniquement dans la zone des filtres (pas à côté des actions groupées).
       $(".tablenav.top .actions").not(".bulkactions").first().append(resetButton);
 
@@ -516,12 +516,12 @@
           $('<strong style="color: green;"></strong>').text(
             "✓ " +
               /* translators: %d: number of days */
-              sprintf(_n('Expires in %d day', 'Expires in %d days', diffDays, 'e-interventions-tracker'), diffDays)
+              sprintf(_n('Expires in %d day', 'Expires in %d days', diffDays, 'fab2dev-intervention-tracker'), diffDays)
           )
         );
       } else if (selectedDate && selectedDate <= today) {
         $preview.html(
-          $('<strong style="color: red;"></strong>').text('⚠ ' + __('This date is already in the past', 'e-interventions-tracker'))
+          $('<strong style="color: red;"></strong>').text('⚠ ' + __('This date is already in the past', 'fab2dev-intervention-tracker'))
         );
       } else {
         $preview.html("");
@@ -581,14 +581,14 @@
           .append(
             $("<h4></h4>").text(
               /* translators: %d: number of selected projects */
-              sprintf(__('Selected projects (%d):', 'e-interventions-tracker'), selectedProjects.length)
+              sprintf(__('Selected projects (%d):', 'fab2dev-intervention-tracker'), selectedProjects.length)
             )
           )
           .append($list);
         $preview.addClass("has-projects");
       } else {
         $preview.html(
-          $('<h4 style="color: #d63384;"></h4>').text('⚠ ' + __('No project selected - This client will not be able to see any interventions', 'e-interventions-tracker'))
+          $('<h4 style="color: #d63384;"></h4>').text('⚠ ' + __('No project selected - This client will not be able to see any interventions', 'fab2dev-intervention-tracker'))
         );
         $preview.removeClass("has-projects");
       }

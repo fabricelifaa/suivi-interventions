@@ -1,6 +1,6 @@
 <?php
 /**
- * Fonctions utilitaires pour le plugin e-Interventions tracker
+ * Fonctions utilitaires pour le plugin Fab2dev Intervention Tracker
  *
  * @package SuiviInterventions
  * @since 1.0.0

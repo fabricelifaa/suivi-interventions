@@ -81,14 +81,14 @@
             
             if (!projectSelected) {
                 e.preventDefault();
-                ClientManagement.showNotification(__('Please select a project.', 'e-interventions-tracker'), 'error');
+                ClientManagement.showNotification(__('Please select a project.', 'fab2dev-intervention-tracker'), 'error');
                 $('#bulk_project').focus();
                 return false;
             }
             
             if (clientsSelected === 0) {
                 e.preventDefault();
-                ClientManagement.showNotification(__('Please select at least one client.', 'e-interventions-tracker'), 'error');
+                ClientManagement.showNotification(__('Please select at least one client.', 'fab2dev-intervention-tracker'), 'error');
                 return false;
             }
             
@@ -96,7 +96,7 @@
             const projectName = $('#bulk_project option:selected').text();
             const confirmMessage = sprintf(
                 /* translators: %1$s: project name, %2$d: number of clients */
-                _n('Are you sure you want to assign the project "%1$s" to %2$d client?', 'Are you sure you want to assign the project "%1$s" to %2$d clients?', clientsSelected, 'e-interventions-tracker'),
+                _n('Are you sure you want to assign the project "%1$s" to %2$d client?', 'Are you sure you want to assign the project "%1$s" to %2$d clients?', clientsSelected, 'fab2dev-intervention-tracker'),
                 projectName,
                 clientsSelected
             );
@@ -108,7 +108,7 @@
             
             // Ajouter un loader
             const $submit = $(this).find('input[type="submit"]');
-            $submit.prop('disabled', true).val(__('Assigning...', 'e-interventions-tracker'));
+            $submit.prop('disabled', true).val(__('Assigning...', 'fab2dev-intervention-tracker'));
             
             return true;
         },
@@ -137,9 +137,9 @@
                 
                 const previewHtml = `
                     <div class="preview-content">
-                        <h4>${escapeHtml(__('Assignment preview:', 'e-interventions-tracker'))}</h4>
-                        <p><strong>${escapeHtml(__('Project:', 'e-interventions-tracker'))}</strong> ${escapeHtml(projectName)}</p>
-                        <p><strong>${escapeHtml(sprintf(__('Clients (%d):', 'e-interventions-tracker'), clientCount))}</strong></p>
+                        <h4>${escapeHtml(__('Assignment preview:', 'fab2dev-intervention-tracker'))}</h4>
+                        <p><strong>${escapeHtml(__('Project:', 'fab2dev-intervention-tracker'))}</strong> ${escapeHtml(projectName)}</p>
+                        <p><strong>${escapeHtml(sprintf(__('Clients (%d):', 'fab2dev-intervention-tracker'), clientCount))}</strong></p>
                         <ul class="preview-clients">
                             ${clientNames.map(name => `<li>${escapeHtml(name)}</li>`).join('')}
                         </ul>
@@ -161,7 +161,7 @@
             const $details = $card.find('.client-details');
             
             $details.slideToggle(200);
-            $(this).text($details.is(':visible') ? __('Hide details', 'e-interventions-tracker') : __('Show details', 'e-interventions-tracker'));
+            $(this).text($details.is(':visible') ? __('Hide details', 'fab2dev-intervention-tracker') : __('Show details', 'fab2dev-intervention-tracker'));
         },
         
         /**
@@ -172,11 +172,11 @@
             if (!$('#client-search').length) {
                 $('.si-client-projects-grid').before(`
                     <div class="search-filter-bar">
-                        <input type="search" id="client-search" placeholder="${escapeHtml(__('Search for a client...', 'e-interventions-tracker'))}" />
+                        <input type="search" id="client-search" placeholder="${escapeHtml(__('Search for a client...', 'fab2dev-intervention-tracker'))}" />
                         <select id="project-filter">
-                            <option value="">${escapeHtml(__('All projects', 'e-interventions-tracker'))}</option>
+                            <option value="">${escapeHtml(__('All projects', 'fab2dev-intervention-tracker'))}</option>
                         </select>
-                        <button type="button" id="reset-filters" class="button">${escapeHtml(__('Reset', 'e-interventions-tracker'))}</button>
+                        <button type="button" id="reset-filters" class="button">${escapeHtml(__('Reset', 'fab2dev-intervention-tracker'))}</button>
                     </div>
                 `);
                 
@@ -274,10 +274,10 @@
             
             if (visible === total) {
                 /* translators: %d: number of clients */
-                $counter.html($('<p></p>').text(sprintf(_n('%d client displayed', '%d clients displayed', total, 'e-interventions-tracker'), total)));
+                $counter.html($('<p></p>').text(sprintf(_n('%d client displayed', '%d clients displayed', total, 'fab2dev-intervention-tracker'), total)));
             } else {
                 /* translators: %1$d: visible clients, %2$d: total clients */
-                $counter.html($('<p></p>').text(sprintf(_n('%1$d client displayed out of %2$d', '%1$d clients displayed out of %2$d', visible, 'e-interventions-tracker'), visible, total)));
+                $counter.html($('<p></p>').text(sprintf(_n('%1$d client displayed out of %2$d', '%1$d clients displayed out of %2$d', visible, 'fab2dev-intervention-tracker'), visible, total)));
             }
         },
         

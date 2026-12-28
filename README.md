@@ -1,6 +1,6 @@
-![e-Interventions tracker](.wordpress-org/banner-1544x500.png)
+![Fab2dev Intervention Tracker](.wordpress-org/banner-1544x500.png)
 
-# e-Interventions tracker
+# Fab2dev Intervention Tracker
 
 A WordPress plugin for agencies and freelancers to track the technical interventions performed on their clients' websites, manage per-project quotas and give clients a read-only dashboard.
 
@@ -29,8 +29,8 @@ A WordPress plugin for agencies and freelancers to track the technical intervent
 ## Installation
 
 1. Download the latest release from the [Releases page](https://github.com/fabricelifaa/suivi-interventions/releases).
-2. In WordPress, go to **Plugins > Add New > Upload Plugin** and upload the zip, or extract it to `wp-content/plugins/e-interventions-tracker/`.
-3. Activate **e-Interventions tracker**.
+2. In WordPress, go to **Plugins > Add New > Upload Plugin** and upload the zip, or extract it to `wp-content/plugins/fab2dev-intervention-tracker/`.
+3. Activate **Fab2dev Intervention Tracker**.
 4. Create projects in **Interventions > Projects**, create users with the **Client** role and assign them projects.
 
 ## Requirements
@@ -50,7 +50,7 @@ The plugin uses only WordPress core APIs: no build step and no external dependen
 Build a release zip containing only the plugin files:
 
 ```bash
-git archive --format=zip --prefix=e-interventions-tracker/ -o e-interventions-tracker.zip HEAD
+git archive --format=zip --prefix=fab2dev-intervention-tracker/ -o fab2dev-intervention-tracker.zip HEAD
 ```
 
 ## Changelog

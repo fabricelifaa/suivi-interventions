@@ -26,8 +26,8 @@ wp_nonce_field('suivdein_save_intervention', 'suivdein_intervention_nonce');
         <tr>
             <th scope="row">
                 <label for="date_intervention">
-                    <?php esc_html_e('Date of intervention', 'e-interventions-tracker'); ?>
-                    <span class="description"><?php esc_html_e('(required)', 'e-interventions-tracker'); ?></span>
+                    <?php esc_html_e('Date of intervention', 'fab2dev-intervention-tracker'); ?>
+                    <span class="description"><?php esc_html_e('(required)', 'fab2dev-intervention-tracker'); ?></span>
                 </label>
             </th>
             <td>
@@ -40,19 +40,19 @@ wp_nonce_field('suivdein_save_intervention', 'suivdein_intervention_nonce');
                     required
                 />
                 <p class="description">
-                    <?php esc_html_e('Date on which the intervention was or will be performed.', 'e-interventions-tracker'); ?>
+                    <?php esc_html_e('Date on which the intervention was or will be performed.', 'fab2dev-intervention-tracker'); ?>
                 </p>
             </td>
         </tr>
 
         <tr>
             <th scope="row">
-                <?php esc_html_e('Status of the intervention', 'e-interventions-tracker'); ?>
+                <?php esc_html_e('Status of the intervention', 'fab2dev-intervention-tracker'); ?>
             </th>
             <td>
                 <fieldset>
                     <legend class="screen-reader-text">
-                        <span><?php esc_html_e('Status of the intervention', 'e-interventions-tracker'); ?></span>
+                        <span><?php esc_html_e('Status of the intervention', 'fab2dev-intervention-tracker'); ?></span>
                     </legend>
                     <label for="intervention_terminee">
                         <input
@@ -62,10 +62,10 @@ wp_nonce_field('suivdein_save_intervention', 'suivdein_intervention_nonce');
                             value="1"
                             <?php checked($suivdein_intervention_terminee, '1'); ?>
                         />
-                        <?php esc_html_e('Intervention completed', 'e-interventions-tracker'); ?>
+                        <?php esc_html_e('Intervention completed', 'fab2dev-intervention-tracker'); ?>
                     </label>
                     <p class="description">
-                        <?php esc_html_e('Check this box if the intervention is complete. This will count toward the project quota.', 'e-interventions-tracker'); ?>
+                        <?php esc_html_e('Check this box if the intervention is complete. This will count toward the project quota.', 'fab2dev-intervention-tracker'); ?>
                     </p>
                 </fieldset>
             </td>
@@ -74,7 +74,7 @@ wp_nonce_field('suivdein_save_intervention', 'suivdein_intervention_nonce');
         <tr>
             <th scope="row">
                 <label for="suivdein_description">
-                    <?php esc_html_e('Detailed description', 'e-interventions-tracker'); ?>
+                    <?php esc_html_e('Detailed description', 'fab2dev-intervention-tracker'); ?>
                 </label>
             </th>
             <td>
@@ -92,7 +92,7 @@ wp_nonce_field('suivdein_save_intervention', 'suivdein_intervention_nonce');
                 );
                 ?>
                 <p class="description">
-                    <?php esc_html_e('Detailed description of the intervention (optional).', 'e-interventions-tracker'); ?>
+                    <?php esc_html_e('Detailed description of the intervention (optional).', 'fab2dev-intervention-tracker'); ?>
                 </p>
             </td>
         </tr>

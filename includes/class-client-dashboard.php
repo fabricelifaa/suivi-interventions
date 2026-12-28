@@ -32,8 +32,8 @@ class SUIVDEIN_Client_Dashboard {
         }
 
         add_menu_page(
-            __('My Interventions', 'e-interventions-tracker'),
-            __('My Interventions', 'e-interventions-tracker'),
+            __('My Interventions', 'fab2dev-intervention-tracker'),
+            __('My Interventions', 'fab2dev-intervention-tracker'),
             'read',
             self::PAGE_SLUG,
             array($this, 'render_interventions_page'),
@@ -66,7 +66,7 @@ class SUIVDEIN_Client_Dashboard {
             true
         );
 
-        wp_set_script_translations('suivdein-client-dashboard', 'e-interventions-tracker');
+        wp_set_script_translations('suivdein-client-dashboard', 'fab2dev-intervention-tracker');
     }
 
     /**
@@ -74,7 +74,7 @@ class SUIVDEIN_Client_Dashboard {
      */
     public function render_interventions_page() {
         if (!SUIVDEIN_User_Roles::is_client()) {
-            wp_die(esc_html__('Access denied.', 'e-interventions-tracker'));
+            wp_die(esc_html__('Access denied.', 'fab2dev-intervention-tracker'));
         }
 
         $user_id        = get_current_user_id();
@@ -85,21 +85,21 @@ class SUIVDEIN_Client_Dashboard {
         $projets_info   = $this->get_projets_info($client_projets);
         ?>
         <div class="wrap si-client-dashboard">
-            <h1><?php esc_html_e('My Interventions', 'e-interventions-tracker'); ?></h1>
+            <h1><?php esc_html_e('My Interventions', 'fab2dev-intervention-tracker'); ?></h1>
 
             <div class="client-welcome-banner">
                 <div class="welcome-content">
                     <h2>
                         <?php
                         /* translators: %s: Nom de l'utilisateur */
-                        printf(esc_html__('Hello, %s', 'e-interventions-tracker'), esc_html($user->display_name));
+                        printf(esc_html__('Hello, %s', 'fab2dev-intervention-tracker'), esc_html($user->display_name));
                         ?>
                     </h2>
-                    <p><?php esc_html_e('Welcome to your dashboard. You can view all the actions taken on your projects.', 'e-interventions-tracker'); ?></p>
+                    <p><?php esc_html_e('Welcome to your dashboard. You can view all the actions taken on your projects.', 'fab2dev-intervention-tracker'); ?></p>
                 </div>
                 <div class="welcome-badge">
-                    <span class="badge-icon"><img src="<?php echo esc_url(SUIVDEIN_PLUGIN_URL . 'assets/logo-white.svg'); ?>" alt="<?php esc_attr_e('e-Interventions tracker', 'e-interventions-tracker'); ?>" width="100" class="suivdein-logo"></span>
-                    <span class="badge-text"><?php esc_html_e('Viewer Mode', 'e-interventions-tracker'); ?></span>
+                    <span class="badge-icon"><img src="<?php echo esc_url(SUIVDEIN_PLUGIN_URL . 'assets/logo-white.svg'); ?>" alt="<?php esc_attr_e('Fab2dev Intervention Tracker', 'fab2dev-intervention-tracker'); ?>" width="100" class="suivdein-logo"></span>
+                    <span class="badge-text"><?php esc_html_e('Viewer Mode', 'fab2dev-intervention-tracker'); ?></span>
                 </div>
             </div>
 
@@ -108,7 +108,7 @@ class SUIVDEIN_Client_Dashboard {
                     <div class="stat-icon">📊</div>
                     <div class="stat-content">
                         <div class="stat-number"><?php echo esc_html(number_format_i18n($stats['projets_count'])); ?></div>
-                        <div class="stat-label"><?php esc_html_e('Project(s)', 'e-interventions-tracker'); ?></div>
+                        <div class="stat-label"><?php esc_html_e('Project(s)', 'fab2dev-intervention-tracker'); ?></div>
                     </div>
                 </div>
 
@@ -116,7 +116,7 @@ class SUIVDEIN_Client_Dashboard {
                     <div class="stat-icon">✓</div>
                     <div class="stat-content">
                         <div class="stat-number"><?php echo esc_html(number_format_i18n($stats['interventions_terminees'])); ?></div>
-                        <div class="stat-label"><?php esc_html_e('Interventions completed', 'e-interventions-tracker'); ?></div>
+                        <div class="stat-label"><?php esc_html_e('Interventions completed', 'fab2dev-intervention-tracker'); ?></div>
                     </div>
                 </div>
 
@@ -124,7 +124,7 @@ class SUIVDEIN_Client_Dashboard {
                     <div class="stat-icon">⏳</div>
                     <div class="stat-content">
                         <div class="stat-number"><?php echo esc_html(number_format_i18n($stats['interventions_en_cours'])); ?></div>
-                        <div class="stat-label"><?php esc_html_e('In progress', 'e-interventions-tracker'); ?></div>
+                        <div class="stat-label"><?php esc_html_e('In progress', 'fab2dev-intervention-tracker'); ?></div>
                     </div>
                 </div>
 
@@ -132,14 +132,14 @@ class SUIVDEIN_Client_Dashboard {
                     <div class="stat-icon">📝</div>
                     <div class="stat-content">
                         <div class="stat-number"><?php echo esc_html(number_format_i18n($stats['total_interventions'])); ?></div>
-                        <div class="stat-label"><?php esc_html_e('Total interventions', 'e-interventions-tracker'); ?></div>
+                        <div class="stat-label"><?php esc_html_e('Total interventions', 'fab2dev-intervention-tracker'); ?></div>
                     </div>
                 </div>
             </div>
 
             <?php if (!empty($projets_info)) : ?>
             <div class="projects-section">
-                <h2><?php esc_html_e('Your Projects', 'e-interventions-tracker'); ?></h2>
+                <h2><?php esc_html_e('Your Projects', 'fab2dev-intervention-tracker'); ?></h2>
                 <div class="projects-grid">
                     <?php foreach ($projets_info as $projet) : ?>
                         <div class="project-card">
@@ -149,7 +149,7 @@ class SUIVDEIN_Client_Dashboard {
                                     <span class="project-quota">
                                         <?php
                                         /* translators: %1$d: used, %2$d: quota */
-                                        printf(esc_html__('%1$d/%2$d', 'e-interventions-tracker'), (int) $projet['progression']['used'], (int) $projet['quota']);
+                                        printf(esc_html__('%1$d/%2$d', 'fab2dev-intervention-tracker'), (int) $projet['progression']['used'], (int) $projet['quota']);
                                         ?>
                                     </span>
                                 <?php endif; ?>
@@ -167,7 +167,7 @@ class SUIVDEIN_Client_Dashboard {
                                     <div class="progress-text">
                                         <?php
                                         /* translators: %1$d: remaining, %2$.1f: percentage with one decimal */
-                                        printf(esc_html__('%1$d remaining interventions (%2$.1f%% used)', 'e-interventions-tracker'), (int) $projet['progression']['remaining'], (float) $suivdein_percentage);
+                                        printf(esc_html__('%1$d remaining interventions (%2$.1f%% used)', 'fab2dev-intervention-tracker'), (int) $projet['progression']['remaining'], (float) $suivdein_percentage);
                                         ?>
                                     </div>
                                 </div>
@@ -178,7 +178,7 @@ class SUIVDEIN_Client_Dashboard {
                                     <span class="expiration-icon">📅</span>
                                     <?php
                                     /* translators: %1$s: expiration date */
-                                    printf(esc_html__('Expires on: %1$s', 'e-interventions-tracker'), esc_html(suivdein_format_date($projet['date_expiration'])));
+                                    printf(esc_html__('Expires on: %1$s', 'fab2dev-intervention-tracker'), esc_html(suivdein_format_date($projet['date_expiration'])));
                                     ?>
                                 </div>
                             <?php endif; ?>
@@ -186,7 +186,7 @@ class SUIVDEIN_Client_Dashboard {
                             <?php if ($projet['url']) : ?>
                                 <div class="project-url">
                                     <a href="<?php echo esc_url($projet['url']); ?>" target="_blank" rel="noopener noreferrer">
-                                        <?php esc_html_e('Visit the website', 'e-interventions-tracker'); ?> ↗
+                                        <?php esc_html_e('Visit the website', 'fab2dev-intervention-tracker'); ?> ↗
                                     </a>
                                 </div>
                             <?php endif; ?>
@@ -197,8 +197,8 @@ class SUIVDEIN_Client_Dashboard {
             <?php else : ?>
             <div class="no-projects-message">
                 <div class="message-icon">⚠️</div>
-                <h3><?php esc_html_e('No projects assigned', 'e-interventions-tracker'); ?></h3>
-                <p><?php esc_html_e('No projects have been assigned to you at this time. Please contact the administrator.', 'e-interventions-tracker'); ?></p>
+                <h3><?php esc_html_e('No projects assigned', 'fab2dev-intervention-tracker'); ?></h3>
+                <p><?php esc_html_e('No projects have been assigned to you at this time. Please contact the administrator.', 'fab2dev-intervention-tracker'); ?></p>
             </div>
             <?php endif; ?>
 
@@ -206,43 +206,43 @@ class SUIVDEIN_Client_Dashboard {
             <div class="filters-bar">
                 <div class="filters-left">
                     <select id="filter-projet" class="filter-select">
-                        <option value=""><?php esc_html_e('All projects', 'e-interventions-tracker'); ?></option>
+                        <option value=""><?php esc_html_e('All projects', 'fab2dev-intervention-tracker'); ?></option>
                         <?php foreach ($projets_info as $projet) : ?>
                             <option value="<?php echo esc_attr($projet['term_id']); ?>"><?php echo esc_html($projet['name']); ?></option>
                         <?php endforeach; ?>
                     </select>
 
                     <select id="filter-status" class="filter-select">
-                        <option value=""><?php esc_html_e('All statuses', 'e-interventions-tracker'); ?></option>
-                        <option value="completed"><?php esc_html_e('Finished', 'e-interventions-tracker'); ?></option>
-                        <option value="pending"><?php esc_html_e('In progress', 'e-interventions-tracker'); ?></option>
+                        <option value=""><?php esc_html_e('All statuses', 'fab2dev-intervention-tracker'); ?></option>
+                        <option value="completed"><?php esc_html_e('Finished', 'fab2dev-intervention-tracker'); ?></option>
+                        <option value="pending"><?php esc_html_e('In progress', 'fab2dev-intervention-tracker'); ?></option>
                     </select>
 
                     <div class="date-filter-wrapper">
                         <div class="date-filter-group">
-                            <input type="date" id="filter-date-from" class="filter-date" aria-label="<?php esc_attr_e('Start date', 'e-interventions-tracker'); ?>">
+                            <input type="date" id="filter-date-from" class="filter-date" aria-label="<?php esc_attr_e('Start date', 'fab2dev-intervention-tracker'); ?>">
                             <span class="date-separator">→</span>
-                            <input type="date" id="filter-date-to" class="filter-date" aria-label="<?php esc_attr_e('End date', 'e-interventions-tracker'); ?>">
+                            <input type="date" id="filter-date-to" class="filter-date" aria-label="<?php esc_attr_e('End date', 'fab2dev-intervention-tracker'); ?>">
                         </div>
                         <div class="date-shortcuts">
-                            <button type="button" class="date-shortcut" data-period="today"><?php esc_html_e('Today', 'e-interventions-tracker'); ?></button>
-                            <button type="button" class="date-shortcut" data-period="week"><?php esc_html_e('This week', 'e-interventions-tracker'); ?></button>
-                            <button type="button" class="date-shortcut" data-period="month"><?php esc_html_e('This month', 'e-interventions-tracker'); ?></button>
-                            <button type="button" class="date-shortcut" data-period="year"><?php esc_html_e('This year', 'e-interventions-tracker'); ?></button>
+                            <button type="button" class="date-shortcut" data-period="today"><?php esc_html_e('Today', 'fab2dev-intervention-tracker'); ?></button>
+                            <button type="button" class="date-shortcut" data-period="week"><?php esc_html_e('This week', 'fab2dev-intervention-tracker'); ?></button>
+                            <button type="button" class="date-shortcut" data-period="month"><?php esc_html_e('This month', 'fab2dev-intervention-tracker'); ?></button>
+                            <button type="button" class="date-shortcut" data-period="year"><?php esc_html_e('This year', 'fab2dev-intervention-tracker'); ?></button>
                         </div>
                     </div>
 
-                    <input type="search" id="search-interventions" class="filter-search" placeholder="<?php esc_attr_e('Search...', 'e-interventions-tracker'); ?>">
+                    <input type="search" id="search-interventions" class="filter-search" placeholder="<?php esc_attr_e('Search...', 'fab2dev-intervention-tracker'); ?>">
                 </div>
 
                 <div class="filters-right">
-                    <button type="button" id="reset-filters" class="button"><?php esc_html_e('Reset', 'e-interventions-tracker'); ?></button>
+                    <button type="button" id="reset-filters" class="button"><?php esc_html_e('Reset', 'fab2dev-intervention-tracker'); ?></button>
                 </div>
             </div>
 
             <div class="interventions-list">
                 <h2>
-                    <?php esc_html_e('List of interventions', 'e-interventions-tracker'); ?>
+                    <?php esc_html_e('List of interventions', 'fab2dev-intervention-tracker'); ?>
                     <span class="interventions-count">(<?php echo esc_html(number_format_i18n(count($interventions))); ?>)</span>
                 </h2>
 
@@ -257,22 +257,22 @@ class SUIVDEIN_Client_Dashboard {
                             <div class="intervention-header">
                                 <h3 class="intervention-title"><?php echo esc_html($intervention['title']); ?></h3>
                                 <?php if ($intervention['terminee']) : ?>
-                                    <span class="intervention-status status-completed">✓ <?php esc_html_e('Finished', 'e-interventions-tracker'); ?></span>
+                                    <span class="intervention-status status-completed">✓ <?php esc_html_e('Finished', 'fab2dev-intervention-tracker'); ?></span>
                                 <?php else : ?>
-                                    <span class="intervention-status status-pending">⏳ <?php esc_html_e('In progress', 'e-interventions-tracker'); ?></span>
+                                    <span class="intervention-status status-pending">⏳ <?php esc_html_e('In progress', 'fab2dev-intervention-tracker'); ?></span>
                                 <?php endif; ?>
                             </div>
 
                             <div class="intervention-meta">
                                 <div class="meta-item">
                                     <span class="meta-icon">📅</span>
-                                    <span class="meta-label"><?php esc_html_e('Date:', 'e-interventions-tracker'); ?></span>
+                                    <span class="meta-label"><?php esc_html_e('Date:', 'fab2dev-intervention-tracker'); ?></span>
                                     <span class="meta-value"><?php echo esc_html($intervention['date_formatted']); ?></span>
                                 </div>
 
                                 <div class="meta-item">
                                     <span class="meta-icon">🏷️</span>
-                                    <span class="meta-label"><?php esc_html_e('Project:', 'e-interventions-tracker'); ?></span>
+                                    <span class="meta-label"><?php esc_html_e('Project:', 'fab2dev-intervention-tracker'); ?></span>
                                     <span class="meta-value"><?php echo esc_html($intervention['projet_name']); ?></span>
                                 </div>
                             </div>
@@ -285,7 +285,7 @@ class SUIVDEIN_Client_Dashboard {
 
                             <?php if (!empty($intervention['description'])) : ?>
                                 <div class="intervention-description">
-                                    <strong><?php esc_html_e('Description:', 'e-interventions-tracker'); ?></strong>
+                                    <strong><?php esc_html_e('Description:', 'fab2dev-intervention-tracker'); ?></strong>
                                     <?php echo wp_kses_post(wpautop($intervention['description'])); ?>
                                 </div>
                             <?php endif; ?>
@@ -294,7 +294,7 @@ class SUIVDEIN_Client_Dashboard {
                                 <span class="intervention-date-created">
                                     <?php
                                     /* translators: %1$s: Date */
-                                    printf(esc_html__('Created on %1$s', 'e-interventions-tracker'), esc_html(suivdein_format_date($intervention['date_created'])));
+                                    printf(esc_html__('Created on %1$s', 'fab2dev-intervention-tracker'), esc_html(suivdein_format_date($intervention['date_created'])));
                                     ?>
                                 </span>
                             </div>
@@ -303,14 +303,14 @@ class SUIVDEIN_Client_Dashboard {
                 </div>
 
                 <div class="no-results" hidden>
-                    <p><?php esc_html_e('No interventions match your search criteria.', 'e-interventions-tracker'); ?></p>
+                    <p><?php esc_html_e('No interventions match your search criteria.', 'fab2dev-intervention-tracker'); ?></p>
                 </div>
             </div>
             <?php else : ?>
             <div class="no-interventions-message">
                 <div class="message-icon">📭</div>
-                <h3><?php esc_html_e('No interventions', 'e-interventions-tracker'); ?></h3>
-                <p><?php esc_html_e('No interventions have been created for your projects yet.', 'e-interventions-tracker'); ?></p>
+                <h3><?php esc_html_e('No interventions', 'fab2dev-intervention-tracker'); ?></h3>
+                <p><?php esc_html_e('No interventions have been created for your projects yet.', 'fab2dev-intervention-tracker'); ?></p>
             </div>
             <?php endif; ?>
         </div>
@@ -361,10 +361,10 @@ class SUIVDEIN_Client_Dashboard {
                 'date_created'      => $post->post_date,
                 'date_intervention' => $date,
                 'timestamp'         => $date ? (string) strtotime($date) : '0',
-                'date_formatted'    => $date ? suivdein_format_date($date) : __('Not defined', 'e-interventions-tracker'),
+                'date_formatted'    => $date ? suivdein_format_date($date) : __('Not defined', 'fab2dev-intervention-tracker'),
                 'terminee'          => '1' === (string) $meta['intervention_terminee'],
                 'description'       => $meta['description'],
-                'projet_name'       => $has_terms ? $terms[0]->name : __('No project', 'e-interventions-tracker'),
+                'projet_name'       => $has_terms ? $terms[0]->name : __('No project', 'fab2dev-intervention-tracker'),
                 'projet_id'         => $has_terms ? $terms[0]->term_id : 0,
             );
         }

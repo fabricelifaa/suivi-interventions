@@ -27,41 +27,41 @@ if ($suivdein_is_edit_mode) :
     ?>
     <tr class="form-field">
         <th scope="row">
-            <label for="quota"><?php esc_html_e('Intervention quota', 'e-interventions-tracker'); ?></label>
+            <label for="quota"><?php esc_html_e('Intervention quota', 'fab2dev-intervention-tracker'); ?></label>
         </th>
         <td>
             <input type="number" name="suivdein_quota" id="quota" value="<?php echo esc_attr($suivdein_meta['quota']); ?>" min="0" class="regular-text" />
-            <p class="description"><?php esc_html_e('Maximum number of interventions allowed for this project.', 'e-interventions-tracker'); ?></p>
+            <p class="description"><?php esc_html_e('Maximum number of interventions allowed for this project.', 'fab2dev-intervention-tracker'); ?></p>
         </td>
     </tr>
 
     <tr class="form-field">
         <th scope="row">
-            <label for="date_expiration"><?php esc_html_e('Quota expiration date', 'e-interventions-tracker'); ?></label>
+            <label for="date_expiration"><?php esc_html_e('Quota expiration date', 'fab2dev-intervention-tracker'); ?></label>
         </th>
         <td>
             <input type="date" name="suivdein_date_expiration" id="date_expiration" value="<?php echo esc_attr($suivdein_meta['date_expiration']); ?>" class="regular-text" />
-            <p class="description"><?php esc_html_e('Date from which the quota will be reset (optional).', 'e-interventions-tracker'); ?></p>
+            <p class="description"><?php esc_html_e('Date from which the quota will be reset (optional).', 'fab2dev-intervention-tracker'); ?></p>
         </td>
     </tr>
 
     <tr class="form-field">
         <th scope="row">
-            <label for="projet_url"><?php esc_html_e('Project URL', 'e-interventions-tracker'); ?></label>
+            <label for="projet_url"><?php esc_html_e('Project URL', 'fab2dev-intervention-tracker'); ?></label>
         </th>
         <td>
             <input type="url" name="suivdein_projet_url" id="projet_url" value="<?php echo esc_attr($suivdein_meta['projet_url']); ?>" class="regular-text" />
-            <p class="description"><?php esc_html_e('Website or project URL (optional).', 'e-interventions-tracker'); ?></p>
+            <p class="description"><?php esc_html_e('Website or project URL (optional).', 'fab2dev-intervention-tracker'); ?></p>
         </td>
     </tr>
 
     <tr class="form-field">
         <th scope="row">
-            <label for="client_info"><?php esc_html_e('Customer Info', 'e-interventions-tracker'); ?></label>
+            <label for="client_info"><?php esc_html_e('Customer Info', 'fab2dev-intervention-tracker'); ?></label>
         </th>
         <td>
             <textarea name="suivdein_client_info" id="client_info" rows="4" cols="50" class="large-text"><?php echo esc_textarea($suivdein_meta['client_info']); ?></textarea>
-            <p class="description"><?php esc_html_e('Customer information: contact details, special notes, etc. (optional).', 'e-interventions-tracker'); ?></p>
+            <p class="description"><?php esc_html_e('Customer information: contact details, special notes, etc. (optional).', 'fab2dev-intervention-tracker'); ?></p>
         </td>
     </tr>
 
@@ -73,7 +73,7 @@ if ($suivdein_is_edit_mode) :
         ?>
     <tr class="form-field">
         <th scope="row">
-            <?php esc_html_e('Current progress', 'e-interventions-tracker'); ?>
+            <?php esc_html_e('Current progress', 'fab2dev-intervention-tracker'); ?>
         </th>
         <td>
             <div class="quota-progress-display">
@@ -84,13 +84,13 @@ if ($suivdein_is_edit_mode) :
                     <strong>
                         <?php
                         /* translators: %1$d: used, %2$d: quota */
-                        printf(esc_html__('%1$d interventions completed out of %2$d authorized', 'e-interventions-tracker'), (int) $suivdein_progression['used'], (int) $suivdein_progression['quota']);
+                        printf(esc_html__('%1$d interventions completed out of %2$d authorized', 'fab2dev-intervention-tracker'), (int) $suivdein_progression['used'], (int) $suivdein_progression['quota']);
                         ?>
                     </strong><br>
                     <span class="quota-details">
                         <?php
                         /* translators: %1$d: remaining, %2$.1f: percentage */
-                        printf(esc_html__('Remaining: %1$d | Percentage used: %2$.1f%%', 'e-interventions-tracker'), (int) $suivdein_progression['remaining'], (float) $suivdein_percentage);
+                        printf(esc_html__('Remaining: %1$d | Percentage used: %2$.1f%%', 'fab2dev-intervention-tracker'), (int) $suivdein_progression['remaining'], (float) $suivdein_percentage);
                         ?>
                     </span>
                 </p>
@@ -101,26 +101,26 @@ if ($suivdein_is_edit_mode) :
 
 <?php else : ?>
     <div class="form-field">
-        <label for="quota"><?php esc_html_e('Intervention quota', 'e-interventions-tracker'); ?></label>
+        <label for="quota"><?php esc_html_e('Intervention quota', 'fab2dev-intervention-tracker'); ?></label>
         <input type="number" name="suivdein_quota" id="quota" min="0" class="regular-text" />
-        <p><?php esc_html_e('Maximum number of interventions allowed for this project.', 'e-interventions-tracker'); ?></p>
+        <p><?php esc_html_e('Maximum number of interventions allowed for this project.', 'fab2dev-intervention-tracker'); ?></p>
     </div>
 
     <div class="form-field">
-        <label for="date_expiration"><?php esc_html_e('Quota expiration date', 'e-interventions-tracker'); ?></label>
+        <label for="date_expiration"><?php esc_html_e('Quota expiration date', 'fab2dev-intervention-tracker'); ?></label>
         <input type="date" name="suivdein_date_expiration" id="date_expiration" class="regular-text" />
-        <p><?php esc_html_e('Date from which the quota will be reset (optional).', 'e-interventions-tracker'); ?></p>
+        <p><?php esc_html_e('Date from which the quota will be reset (optional).', 'fab2dev-intervention-tracker'); ?></p>
     </div>
 
     <div class="form-field">
-        <label for="projet_url"><?php esc_html_e('Project URL', 'e-interventions-tracker'); ?></label>
+        <label for="projet_url"><?php esc_html_e('Project URL', 'fab2dev-intervention-tracker'); ?></label>
         <input type="url" name="suivdein_projet_url" id="projet_url" class="regular-text" placeholder="https://" />
-        <p><?php esc_html_e('Website or project URL (optional).', 'e-interventions-tracker'); ?></p>
+        <p><?php esc_html_e('Website or project URL (optional).', 'fab2dev-intervention-tracker'); ?></p>
     </div>
 
     <div class="form-field">
-        <label for="client_info"><?php esc_html_e('Customer Info', 'e-interventions-tracker'); ?></label>
+        <label for="client_info"><?php esc_html_e('Customer Info', 'fab2dev-intervention-tracker'); ?></label>
         <textarea name="suivdein_client_info" id="client_info" rows="4" cols="50"></textarea>
-        <p><?php esc_html_e('Customer information: contact details, special notes, etc. (optional).', 'e-interventions-tracker'); ?></p>
+        <p><?php esc_html_e('Customer information: contact details, special notes, etc. (optional).', 'fab2dev-intervention-tracker'); ?></p>
     </div>
 <?php endif; ?>

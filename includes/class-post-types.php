@@ -35,20 +35,20 @@ class SUIVDEIN_Post_Types {
         }
 
         $labels = array(
-            'name'               => __('Interventions', 'e-interventions-tracker'),
-            'singular_name'      => __('Intervention', 'e-interventions-tracker'),
-            'menu_name'          => __('Interventions', 'e-interventions-tracker'),
-            'name_admin_bar'     => __('Intervention', 'e-interventions-tracker'),
-            'add_new'            => __('Add an intervention', 'e-interventions-tracker'),
-            'add_new_item'       => __('Add a new intervention', 'e-interventions-tracker'),
-            'new_item'           => __('New intervention', 'e-interventions-tracker'),
-            'edit_item'          => __('Edit the intervention', 'e-interventions-tracker'),
-            'view_item'          => __('View the intervention', 'e-interventions-tracker'),
-            'all_items'          => __('All interventions', 'e-interventions-tracker'),
-            'search_items'       => __('Find interventions', 'e-interventions-tracker'),
-            'parent_item_colon'  => __('Parent intervention:', 'e-interventions-tracker'),
-            'not_found'          => __('No interventions found.', 'e-interventions-tracker'),
-            'not_found_in_trash' => __('No interventions found in the trash.', 'e-interventions-tracker'),
+            'name'               => __('Interventions', 'fab2dev-intervention-tracker'),
+            'singular_name'      => __('Intervention', 'fab2dev-intervention-tracker'),
+            'menu_name'          => __('Interventions', 'fab2dev-intervention-tracker'),
+            'name_admin_bar'     => __('Intervention', 'fab2dev-intervention-tracker'),
+            'add_new'            => __('Add an intervention', 'fab2dev-intervention-tracker'),
+            'add_new_item'       => __('Add a new intervention', 'fab2dev-intervention-tracker'),
+            'new_item'           => __('New intervention', 'fab2dev-intervention-tracker'),
+            'edit_item'          => __('Edit the intervention', 'fab2dev-intervention-tracker'),
+            'view_item'          => __('View the intervention', 'fab2dev-intervention-tracker'),
+            'all_items'          => __('All interventions', 'fab2dev-intervention-tracker'),
+            'search_items'       => __('Find interventions', 'fab2dev-intervention-tracker'),
+            'parent_item_colon'  => __('Parent intervention:', 'fab2dev-intervention-tracker'),
+            'not_found'          => __('No interventions found.', 'fab2dev-intervention-tracker'),
+            'not_found_in_trash' => __('No interventions found in the trash.', 'fab2dev-intervention-tracker'),
         );
 
         register_post_type(
@@ -79,7 +79,7 @@ class SUIVDEIN_Post_Types {
     public function add_meta_boxes() {
         add_meta_box(
             'suivdein_intervention_details',
-            __('Details of the intervention', 'e-interventions-tracker'),
+            __('Details of the intervention', 'fab2dev-intervention-tracker'),
             array($this, 'render_meta_box'),
             SUIVDEIN_POST_TYPE,
             'normal',

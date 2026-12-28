@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       e-Interventions tracker
+ * Plugin Name:       Fab2dev Intervention Tracker
  * Plugin URI:        https://github.com/fabricelifaa/suivi-interventions
  * Description:       Professional plugin for tracking interventions, projects, quotas and client access.
  * Version:           1.3.1
@@ -10,7 +10,7 @@
  * Author URI:        https://github.com/fabricelifaa
  * License:           GPLv2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       e-interventions-tracker
+ * Text Domain:       fab2dev-intervention-tracker
  *
  * @package SuiviInterventions
  */

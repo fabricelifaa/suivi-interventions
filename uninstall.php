@@ -1,6 +1,6 @@
 <?php
 /**
- * Script de désinstallation du plugin e-Interventions tracker
+ * Script de désinstallation du plugin Fab2dev Intervention Tracker
  *
  * Exécuté quand le plugin est supprimé via l'interface WordPress.
  * Supprime uniquement les données créées par le plugin.

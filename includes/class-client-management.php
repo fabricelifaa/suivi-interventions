@@ -38,8 +38,8 @@ class SUIVDEIN_Client_Management {
     public function add_management_page() {
         $this->hook_suffix = (string) add_submenu_page(
             'edit.php?post_type=' . SUIVDEIN_POST_TYPE,
-            __('Client Management', 'e-interventions-tracker'),
-            __('Clients & Projects', 'e-interventions-tracker'),
+            __('Client Management', 'fab2dev-intervention-tracker'),
+            __('Clients & Projects', 'fab2dev-intervention-tracker'),
             'manage_options',
             self::PAGE_SLUG,
             array($this, 'render_management_page')
@@ -82,7 +82,7 @@ class SUIVDEIN_Client_Management {
             true
         );
 
-        wp_set_script_translations('suivdein-client-management', 'e-interventions-tracker');
+        wp_set_script_translations('suivdein-client-management', 'fab2dev-intervention-tracker');
 
         wp_localize_script(
             'suivdein-client-management',
@@ -91,9 +91,9 @@ class SUIVDEIN_Client_Management {
                 'ajaxurl' => admin_url('admin-ajax.php'),
                 'nonce'   => wp_create_nonce('suivdein_client_management'),
                 'strings' => array(
-                    'confirm_delete' => __('Are you sure you want to delete this link?', 'e-interventions-tracker'),
-                    'success_update' => __('Links successfully updated', 'e-interventions-tracker'),
-                    'error_update'   => __('Error during update', 'e-interventions-tracker'),
+                    'confirm_delete' => __('Are you sure you want to delete this link?', 'fab2dev-intervention-tracker'),
+                    'success_update' => __('Links successfully updated', 'fab2dev-intervention-tracker'),
+                    'error_update'   => __('Error during update', 'fab2dev-intervention-tracker'),
                 ),
             )
         );
@@ -110,7 +110,7 @@ class SUIVDEIN_Client_Management {
         check_admin_referer('suivdein_bulk_assign', 'suivdein_bulk_nonce');
 
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('Insufficient permissions.', 'e-interventions-tracker'), '', array('response' => 403));
+            wp_die(esc_html__('Insufficient permissions.', 'fab2dev-intervention-tracker'), '', array('response' => 403));
         }
 
         $project_id = isset($_POST['suivdein_bulk_project']) ? absint(wp_unslash($_POST['suivdein_bulk_project'])) : 0;
@@ -165,11 +165,11 @@ class SUIVDEIN_Client_Management {
         // phpcs:enable
 
         if ('missing' === $notice) {
-            echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__('Please select a project and at least one client.', 'e-interventions-tracker') . '</p></div>';
+            echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__('Please select a project and at least one client.', 'fab2dev-intervention-tracker') . '</p></div>';
         } elseif ('assigned' === $notice) {
             echo '<div class="notice notice-success is-dismissible"><p>';
             /* translators: %d: number of clients */
-            echo esc_html(sprintf(_n('Project assigned to %d client successfully.', 'Project assigned to %d clients successfully.', $count, 'e-interventions-tracker'), $count));
+            echo esc_html(sprintf(_n('Project assigned to %d client successfully.', 'Project assigned to %d clients successfully.', $count, 'fab2dev-intervention-tracker'), $count));
             echo '</p></div>';
         }
     }
@@ -179,7 +179,7 @@ class SUIVDEIN_Client_Management {
      */
     public function render_management_page() {
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('Insufficient permissions.', 'e-interventions-tracker'));
+            wp_die(esc_html__('Insufficient permissions.', 'fab2dev-intervention-tracker'));
         }
 
         $all_clients        = get_users(array('role' => SUIVDEIN_CLIENT_ROLE));
@@ -188,33 +188,33 @@ class SUIVDEIN_Client_Management {
         $unassigned_clients = $this->get_unassigned_clients($all_clients);
         ?>
         <div class="wrap">
-            <h1><?php esc_html_e('Customer and Project Management', 'e-interventions-tracker'); ?></h1>
+            <h1><?php esc_html_e('Customer and Project Management', 'fab2dev-intervention-tracker'); ?></h1>
 
             <div class="si-stats-cards">
                 <div class="stats-card">
                     <h3><?php echo esc_html(number_format_i18n(count($clients))); ?></h3>
-                    <p><?php esc_html_e('Clients with projects', 'e-interventions-tracker'); ?></p>
+                    <p><?php esc_html_e('Clients with projects', 'fab2dev-intervention-tracker'); ?></p>
                 </div>
                 <div class="stats-card">
                     <h3><?php echo esc_html(number_format_i18n(count($projects))); ?></h3>
-                    <p><?php esc_html_e('Total projects', 'e-interventions-tracker'); ?></p>
+                    <p><?php esc_html_e('Total projects', 'fab2dev-intervention-tracker'); ?></p>
                 </div>
                 <div class="stats-card">
                     <h3><?php echo esc_html(number_format_i18n(count($unassigned_clients))); ?></h3>
-                    <p><?php esc_html_e('Clients without a project', 'e-interventions-tracker'); ?></p>
+                    <p><?php esc_html_e('Clients without a project', 'fab2dev-intervention-tracker'); ?></p>
                 </div>
             </div>
 
             <?php if (!empty($unassigned_clients)) : ?>
             <div class="si-unassigned-section">
-                <h2><?php esc_html_e('⚠ Clients without assigned projects', 'e-interventions-tracker'); ?></h2>
+                <h2><?php esc_html_e('⚠ Clients without assigned projects', 'fab2dev-intervention-tracker'); ?></h2>
                 <div class="unassigned-clients">
                     <?php foreach ($unassigned_clients as $client) : ?>
                         <div class="unassigned-client">
                             <strong><?php echo esc_html($client->display_name); ?></strong>
                             <span>(<?php echo esc_html($client->user_email); ?>)</span>
                             <a href="<?php echo esc_url(get_edit_user_link($client->ID)); ?>" class="button button-small">
-                                <?php esc_html_e('Assign projects', 'e-interventions-tracker'); ?>
+                                <?php esc_html_e('Assign projects', 'fab2dev-intervention-tracker'); ?>
                             </a>
                         </div>
                     <?php endforeach; ?>
@@ -222,7 +222,7 @@ class SUIVDEIN_Client_Management {
             </div>
             <?php endif; ?>
 
-            <h2><?php esc_html_e('Existing client ↔ project links', 'e-interventions-tracker'); ?></h2>
+            <h2><?php esc_html_e('Existing client ↔ project links', 'fab2dev-intervention-tracker'); ?></h2>
 
             <div class="si-client-projects-grid">
                 <?php foreach ($clients as $client_data) : ?>
@@ -233,13 +233,13 @@ class SUIVDEIN_Client_Management {
                             <span class="client-email"><?php echo esc_html($suivdein_client->user_email); ?></span>
                             <div class="client-actions">
                                 <a href="<?php echo esc_url(get_edit_user_link($suivdein_client->ID)); ?>" class="button button-small">
-                                    <?php esc_html_e('Edit', 'e-interventions-tracker'); ?>
+                                    <?php esc_html_e('Edit', 'fab2dev-intervention-tracker'); ?>
                                 </a>
                             </div>
                         </div>
 
                         <div class="client-projects">
-                            <h4><?php esc_html_e('Assigned projects:', 'e-interventions-tracker'); ?></h4>
+                            <h4><?php esc_html_e('Assigned projects:', 'fab2dev-intervention-tracker'); ?></h4>
                             <?php if (!empty($client_data['projects'])) : ?>
                                 <ul class="project-list">
                                     <?php foreach ($client_data['projects'] as $project) : ?>
@@ -260,18 +260,18 @@ class SUIVDEIN_Client_Management {
                                     <?php endforeach; ?>
                                 </ul>
                             <?php else : ?>
-                                <p class="no-projects"><?php esc_html_e('No projects assigned', 'e-interventions-tracker'); ?></p>
+                                <p class="no-projects"><?php esc_html_e('No projects assigned', 'fab2dev-intervention-tracker'); ?></p>
                             <?php endif; ?>
 
                             <?php $suivdein_stats = SUIVDEIN_Client_Restrictions::get_client_stats($suivdein_client->ID); ?>
                             <div class="client-stats">
                                 <div class="stat-item">
                                     <span class="stat-number"><?php echo esc_html(number_format_i18n($suivdein_stats['total_interventions'])); ?></span>
-                                    <span class="stat-label"><?php esc_html_e('Visible interventions', 'e-interventions-tracker'); ?></span>
+                                    <span class="stat-label"><?php esc_html_e('Visible interventions', 'fab2dev-intervention-tracker'); ?></span>
                                 </div>
                                 <div class="stat-item">
                                     <span class="stat-number"><?php echo esc_html(number_format_i18n($suivdein_stats['interventions_terminees'])); ?></span>
-                                    <span class="stat-label"><?php esc_html_e('Finished', 'e-interventions-tracker'); ?></span>
+                                    <span class="stat-label"><?php esc_html_e('Finished', 'fab2dev-intervention-tracker'); ?></span>
                                 </div>
                             </div>
                         </div>
@@ -280,17 +280,17 @@ class SUIVDEIN_Client_Management {
             </div>
 
             <div class="si-bulk-assignment">
-                <h2><?php esc_html_e('Quick assignment', 'e-interventions-tracker'); ?></h2>
+                <h2><?php esc_html_e('Quick assignment', 'fab2dev-intervention-tracker'); ?></h2>
                 <form method="post" id="bulk-assignment-form">
                     <?php wp_nonce_field('suivdein_bulk_assign', 'suivdein_bulk_nonce'); ?>
                     <input type="hidden" name="suivdein_action" value="bulk_assign">
 
                     <table class="form-table" role="presentation">
                         <tr>
-                            <th scope="row"><label for="bulk_project"><?php esc_html_e('Select a project', 'e-interventions-tracker'); ?></label></th>
+                            <th scope="row"><label for="bulk_project"><?php esc_html_e('Select a project', 'fab2dev-intervention-tracker'); ?></label></th>
                             <td>
                                 <select name="suivdein_bulk_project" id="bulk_project" required>
-                                    <option value=""><?php esc_html_e('-- Choose a project --', 'e-interventions-tracker'); ?></option>
+                                    <option value=""><?php esc_html_e('-- Choose a project --', 'fab2dev-intervention-tracker'); ?></option>
                                     <?php foreach ($projects as $project) : ?>
                                         <option value="<?php echo esc_attr($project->term_id); ?>"><?php echo esc_html($project->name); ?></option>
                                     <?php endforeach; ?>
@@ -298,7 +298,7 @@ class SUIVDEIN_Client_Management {
                             </td>
                         </tr>
                         <tr>
-                            <th scope="row"><?php esc_html_e('Select clients', 'e-interventions-tracker'); ?></th>
+                            <th scope="row"><?php esc_html_e('Select clients', 'fab2dev-intervention-tracker'); ?></th>
                             <td>
                                 <div class="client-checkboxes">
                                     <?php foreach ($all_clients as $client) : ?>
@@ -308,12 +308,12 @@ class SUIVDEIN_Client_Management {
                                         </label>
                                     <?php endforeach; ?>
                                 </div>
-                                <p class="description"><?php esc_html_e('The project will be added to selected clients (without deleting their existing projects).', 'e-interventions-tracker'); ?></p>
+                                <p class="description"><?php esc_html_e('The project will be added to selected clients (without deleting their existing projects).', 'fab2dev-intervention-tracker'); ?></p>
                             </td>
                         </tr>
                     </table>
 
-                    <?php submit_button(__('Assign the project to selected customers', 'e-interventions-tracker'), 'primary', 'submit', false); ?>
+                    <?php submit_button(__('Assign the project to selected customers', 'fab2dev-intervention-tracker'), 'primary', 'submit', false); ?>
                 </form>
             </div>
         </div>
@@ -383,11 +383,11 @@ class SUIVDEIN_Client_Management {
      */
     public function ajax_update_client_projects() {
         if (!isset($_POST['nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['nonce'])), 'suivdein_client_management')) {
-            wp_send_json_error(array('message' => __('Security error.', 'e-interventions-tracker')), 403);
+            wp_send_json_error(array('message' => __('Security error.', 'fab2dev-intervention-tracker')), 403);
         }
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(array('message' => __('Insufficient permissions.', 'e-interventions-tracker')), 403);
+            wp_send_json_error(array('message' => __('Insufficient permissions.', 'fab2dev-intervention-tracker')), 403);
         }
 
         $client_id   = isset($_POST['client_id']) ? absint(wp_unslash($_POST['client_id'])) : 0;
@@ -396,11 +396,11 @@ class SUIVDEIN_Client_Management {
             : array();
 
         if (!$client_id || !SUIVDEIN_User_Roles::is_client($client_id)) {
-            wp_send_json_error(array('message' => __('Invalid client.', 'e-interventions-tracker')), 400);
+            wp_send_json_error(array('message' => __('Invalid client.', 'fab2dev-intervention-tracker')), 400);
         }
 
         update_user_meta($client_id, SUIVDEIN_User_Roles::META_PROJETS, $project_ids);
 
-        wp_send_json_success(array('message' => __('Projects successfully updated', 'e-interventions-tracker')));
+        wp_send_json_success(array('message' => __('Projects successfully updated', 'fab2dev-intervention-tracker')));
     }
 }
