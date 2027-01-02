@@ -16,21 +16,21 @@ Fab2dev Intervention Tracker helps agencies and freelancers track the technical 
 
 = Intervention management =
 
-* Custom post type "Intervention" (`suivdein_post`)
+* Custom post type "Intervention"
 * Intervention date and status (completed / in progress)
 * Detailed description with a WYSIWYG editor
 * Sortable and filterable admin list (date range, status, project)
 
 = Project management =
 
-* "Project" taxonomy (`suivdein_projet`) linked to interventions
+* "Project" taxonomy linked to interventions
 * Intervention quota per project and quota expiration date
 * Project URL and client notes
 * Automatic, color-coded quota progress bars (green 0–45%, blue 46–80%, red 81%+)
 
 = Client accounts =
 
-* "Client" role (`suivdein_client`) with restricted, read-only access
+* "Client" role with restricted, read-only access
 * Client ↔ project assignments from the user profile or a dedicated "Clients & Projects" page
 * Personalized client dashboard with statistics, project quotas, filters and search
 * Clients only see the interventions of the projects assigned to them
